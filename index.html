@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내팔자 사주방</title>
+<meta name="description" content="60일주 픽셀 캐릭터로 보는 내 사주 · 연인 친구 동료 가족 궁합방">
+<meta property="og:title" content="내팔자 사주방">
+<meta property="og:description" content="내 일주 캐릭터 찾고 그 사람이랑 궁합까지 · 최대 7명">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="내팔자 사주방은 생년월일시를 넣으면 원국표 일주 십성 대운 궁합을 보여주는 레트로 픽셀 사주 페이지입니다. 60일주를 12지 동물 픽셀 캐릭터로 그려 보여주고 결과마다 관련 사주 글 링크를 붙입니다. 2000년대 운세 사이트와 윈도우98 창 느낌의 일부러 촌스러운 디자인입니다. 만세력 사주풀이 일주 캐릭터.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2/dist/galmuri.css">
+<style>
+:root{color-scheme:light;--win:#c0c0c0;--hi:#fff;--lo:#808080;--ink:#000;--title1:#000080;--title2:#1084d0;--pink:#ff4fb4;--yel:#fffb00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:15px/1.6 'Galmuri11','Galmuri9',monospace;overflow-x:clip;
+background:#7b4dff;background-image:radial-gradient(#ffe95a 1.5px,transparent 1.6px),radial-gradient(#ff8ad8 1px,transparent 1.2px),repeating-linear-gradient(45deg,#6a3cf0 0 12px,#7b4dff 12px 24px);background-size:46px 46px,30px 30px,auto;background-position:0 0,15px 15px,0 0}
+a{color:#0000ee}
+.win{background:var(--win);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:2px 2px 0 #000;margin:0 auto 18px;max-width:980px}
+.tb{background:linear-gradient(90deg,var(--title1),var(--title2));color:#fff;padding:3px 6px;display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.tb i{font-style:normal;display:flex;gap:3px}.tb i b{width:16px;height:14px;background:var(--win);border:1px solid;border-color:var(--hi) #000 #000 var(--hi);color:#000;font-size:10px;line-height:12px;text-align:center}
+.bd{padding:14px}
+.btn{font:inherit;background:var(--win);border:2px solid;border-color:var(--hi) #000 #000 var(--hi);box-shadow:inset -1px -1px 0 var(--lo);padding:8px 18px;cursor:pointer;min-height:44px}
+.btn:active{border-color:#000 var(--hi) var(--hi) #000}
+.sunk{background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.blink{animation:bl 1s steps(1) infinite;color:#ff0000;font-weight:700}@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{text-align:center;padding:26px 12px 8px}
+header h1{margin:0;font:700 clamp(34px,7vw,56px)/1.05 'Galmuri11',monospace;background:linear-gradient(90deg,#ff3b3b,#ffb300,#fffb00,#3bff6b,#3bd3ff,#c43bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 #000) drop-shadow(-1px -1px 0 #fff)}
+header p{margin:6px 0 0;color:#fff;text-shadow:2px 2px 0 #000}
+.mq{max-width:980px;margin:12px auto 18px;background:#000;color:var(--yel);overflow:hidden;white-space:nowrap;border:2px solid var(--yel);padding:6px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+.mq svg{vertical-align:middle}
+</style>
+<header>
+  <h1>★ 내팔자 사주방 ★</h1>
+  <p>60일주 캐릭터로 보는 내 사주 <span class="blink">NEW!</span></p>
+</header>
+<div class="mq"><span id="mq">오늘의 일진 불러오는 중</span></div>
+
+<style>
+form .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;align-items:center;margin-bottom:10px}
+form input[type=text],form select{font:inherit;font-size:16px;padding:8px;min-height:44px;width:100%}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg label{display:flex;align-items:center;gap:4px;padding:6px 10px;min-height:40px}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:10px;margin:6px 0 12px}
+.chk label{display:flex;gap:8px;align-items:flex-start;min-height:36px}.chk input{margin-top:4px;flex:none;width:18px;height:18px}.chk small{display:block;font-size:12px;line-height:1.5;color:#333;margin-top:2px}
+.err{color:#d00000;min-height:1.4em}
+@media(max-width:520px){form .row{grid-template-columns:1fr}}
+</style>
+<div id="ghBan"><div class="pets" id="banPets"></div><div class="tx"><b>궁합방</b><span>나랑 그 사람 · 최대 7명까지 한 번에</span></div><div class="go"><button type="button" data-go="love">연인</button><button type="button" data-go="friend">친구</button><button type="button" data-go="work">동료</button><button type="button" data-go="family">가족</button></div></div>
+<div class="win" id="formWin">
+  <div class="tb">명식입력.exe<i><b>_</b><b>□</b><b>×</b></i></div>
+  <div class="bd">
+    <form id="f" autocomplete="off">
+      <div class="row"><b>이름과 성별</b><div class="seg">
+        <input id="nm" type="text" class="sunk" placeholder="이름" style="flex:1 1 160px">
+        <label><input type="radio" name="g" id="gm" value="m" checked>남자</label>
+        <label><input type="radio" name="g" id="gf" value="f">여자</label></div></div>
+      <div class="row"><b>생년월일</b><div class="seg">
+        <select id="cal" class="sunk" style="width:auto"><option value="solar">양력</option><option value="lunar">음력</option><option value="leap">음력 윤달</option></select>
+        <input id="bd" type="text" inputmode="numeric" class="sunk" placeholder="예 19960912" maxlength="10" style="flex:1 1 160px"></div></div>
+      <div class="row"><b>태어난 시각</b><div class="seg">
+        <input id="bt" type="text" inputmode="numeric" class="sunk" placeholder="예 0830" maxlength="5" style="flex:1 1 120px">
+        <label><input type="checkbox" id="unk">시간 모름</label></div></div>
+      <div class="row"><b>태어난 도시</b><div><input id="city" type="text" list="cities" class="sunk" value="서울" placeholder="도시 이름 예 서울 뉴욕 도쿄"><datalist id="cities"></datalist><small id="tzInfo" style="display:block;font-size:12px;color:#333;margin-top:4px"></small></div></div>
+      <b>보정값</b>
+      <div class="chk sunk">
+        <label><input type="checkbox" id="ts" checked><span><b>진태양시 적용</b><small>우리나라 시계는 도쿄 기준이라 서울의 진짜 정오는 시계로 12시 32분쯤입니다 그래서 태어난 시각에서 30분 정도 빼고 봅니다 <span id="tsInfo" style="display:block;color:#000080;font-weight:700"></span></small></span></label>
+        <label><input type="checkbox" id="yj"><span><b>야자시 적용</b><small>밤 11시 30분에 태어났다면 켜면 태어난 날의 일주 끄면 다음 날의 일주가 됩니다 밤 11시부터 자정 사이에 태어난 사람만 결과가 바뀝니다 <span id="yjInfo" style="display:block;color:#000080;font-weight:700"></span></small></span></label>
+        <label><input type="checkbox" id="rel" checked><span><b>원국 안의 합과 충 표시</b><small>사주 여덟 글자 중 서로 친한 사이(합)와 부딪히는 사이(충)를 원국표 아래에 표시합니다 결과는 그대로이고 표시만 추가됩니다</small></span></label>
+        <p style="margin:0;font-size:12px;color:#333;grid-column:1/-1">서머타임은 켜고 끌 필요 없이 출생 연도와 도시에 맞춰 자동으로 빼고 계산합니다</p>
+      </div>
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit" style="font-weight:700">명식 만들기 ▶</button>
+    </form>
+  </div>
+</div>
+
+<style>
+#out{display:none}
+#ghBan{max-width:976px;margin:0 auto 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;background:repeating-linear-gradient(45deg,#ff4fb4 0 14px,#ff6fc4 14px 28px);border:3px solid #000;box-shadow:5px 5px 0 #000;color:#fff}
+#ghBan .pets{display:flex;gap:2px}#ghBan .tx{flex:1;min-width:160px}#ghBan .tx b{display:block;font-size:28px;letter-spacing:3px;text-shadow:3px 3px 0 #7a0049;line-height:1.1}#ghBan .tx span{font-size:13px;text-shadow:1px 1px 0 #7a0049}
+#ghBan .go{display:flex;gap:6px;flex-wrap:wrap}#ghBan .go button{font:inherit;font-size:17px;padding:8px 14px;min-height:44px;background:#fffb00;color:#000;border:3px solid;border-color:#fff #806000 #806000 #fff;cursor:pointer}
+#ghBan .go button:hover{background:#fff}#ghBan .go button:active{border-color:#806000 #fff #fff #806000}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.hero .pet{background:#fffbe0;padding:10px;animation:hop .9s steps(2) infinite}@keyframes hop{50%{transform:translateY(-6px)}}
+.hero h2{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.1;color:#000080;text-shadow:2px 2px 0 #ffb3e6}
+.hero .tag{display:inline-block;background:var(--yel);padding:2px 8px;margin-top:6px;border:1px solid #000}
+@media(max-width:520px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.chart{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
+.chart th{background:#000080;color:#fff;padding:4px;font-size:13px}
+.chart td{border:1px solid #808080;padding:4px 2px;font-size:13px;background:#fff}
+.chart .big{font-size:clamp(22px,5vw,34px);font-weight:700;line-height:1.2;padding:6px 0}
+.chart .me{outline:3px dashed #ff00aa;outline-offset:-3px}
+.e목{background:#5aa9ff!important;color:#001a40}.e화{background:#ff6b5e!important;color:#3a0000}.e토{background:#ffcd3c!important;color:#3a2a00}.e금{background:#f4f1ea!important;color:#333}.e수{background:#2b2b40!important;color:#fff}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rels span{padding:2px 8px;border:1px solid #000}.rels .g{background:#b6ffb6}.rels .b{background:#ffc2c2}
+.bars div{display:grid;grid-template-columns:52px minmax(0,1fr) 30px;gap:8px;align-items:center;margin:4px 0}
+.bars i{display:block;height:16px;background-image:repeating-linear-gradient(90deg,currentColor 0 12px,transparent 12px 14px)}
+.txt p{margin:0 0 10px}.txt h3{margin:16px 0 6px;color:#000080;font-size:17px}
+.lib{margin-top:10px;padding:10px}.lib h4{margin:0 0 6px;font-size:14px}.lib li{margin:4px 0}.lib small{color:#555}
+.dw{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory}
+.dw div{flex:0 0 96px;text-align:center;padding:6px 2px;background:#fff;border:2px solid #808080;scroll-snap-align:start}
+.dw div.now{border-color:#ff00aa;background:#fff0fb;box-shadow:3px 3px 0 #ff00aa}
+.dw b{display:block;font-size:20px}.dw small{display:block;font-size:12px;color:#444}
+.mates{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.mates div{background:#fff;border:2px solid #808080;padding:8px;text-align:center}
+.mates b{display:block}.mates small{display:block;font-size:12px;color:#444;line-height:1.4}
+.score{font-size:22px;color:#ff00aa;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.chips span{background:var(--yel);border:1px solid #000;padding:2px 8px;font-size:13px}.chips .hot{background:#ff4fb4;color:#fff}
+.combo{background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #ff4fb4;padding:10px 12px;margin:10px 0}.combo b{display:block;font-size:20px;color:#000080}
+.sal{background:#fff;border:2px solid #808080;padding:10px;margin:8px 0}.sal b{font-size:18px}.sal em{font-style:normal;background:#000080;color:#fff;padding:1px 6px;margin-left:6px;font-size:12px}
+.ssk{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.ssk:hover{background:var(--yel)!important;color:#000}
+.posl li{margin:4px 0}
+.prog{display:flex;gap:4px;margin:0 0 10px}.prog i{flex:1;height:12px;background:#fff;border:1px solid #000}.prog i.on{background:#00a800}
+.term{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.term:hover{background:var(--yel)}
+.terms{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px}
+.how{background:#fffbe0;border:1px dashed #000;padding:6px 8px;font-size:13px;margin-top:6px}
+.reward{margin-top:14px;padding:12px;background:#fff}.reward img{width:min(240px,100%);image-rendering:pixelated;border:2px solid #000;display:block}
+.pgc{display:flex;align-items:center;gap:14px;margin:12px 0 4px;padding:12px 16px;background:#fff;font-family:'Galmuri11',monospace}
+.pgd{position:relative;width:120px;height:120px;flex:none}.pgr{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f9b81a 0 68%,#e2e5ee 68% 100%)}
+.pga{position:absolute;inset:0;border-radius:50%;background:var(--bg);display:grid;place-items:center;overflow:hidden}.pga svg{width:96px;height:96px}
+.pgl{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#141833;color:#fff;font:700 14px/28px sans-serif;text-align:center;font-style:italic}
+.pgn{font-size:20px;font-weight:700;color:#141833}.pgt{font-size:14px;font-weight:700;color:#d99a00}.pgs{font-size:12px;color:#6b7090}
+.reward .opts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.lock{filter:brightness(0) opacity(.35)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0 14px}.cats .btn{font-size:17px}.cats .on{background:#fffb00;border-color:#000 #fff #fff #000}
+.ppl{display:grid;gap:8px;margin-bottom:10px}.prow{display:grid;grid-template-columns:minmax(0,1.2fr) 82px minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1.3fr) 44px;gap:6px;align-items:center;background:#fff;padding:8px;border:2px solid #808080}
+.prow input,.prow select{font:inherit;font-size:16px;padding:6px;min-height:40px;width:100%}
+@media(max-width:720px){.prow{grid-template-columns:1fr 1fr}.prow .x{grid-column:span 2}}
+.pc{background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #ff4fb4;padding:12px;margin:14px 0}
+.pc .duo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pc .duo b{font-size:18px}.pc .big{font-size:40px;color:#ff00aa;font-weight:700;line-height:1}
+.pc dl{margin:10px 0 0}.pc dt{font-weight:700;color:#000080;margin-top:8px}.pc dd{margin:2px 0 0}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.roles div{background:#fff;border:2px solid #808080;padding:8px;text-align:center}
+#stamp .st{position:absolute;right:-26px;top:-18px;width:118px;height:118px;border:5px double #e00000;border-radius:50%;color:#e00000;display:grid;place-items:center;text-align:center;font:700 15px/1.25 'Galmuri11',monospace;background:rgba(255,255,255,.75);transform:rotate(-14deg);animation:kwang .45s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 0 0 2px rgba(224,0,0,.25)}
+#stamp .st small{display:block;font-size:11px}
+@keyframes kwang{0%{transform:rotate(-14deg) scale(3);opacity:0}60%{opacity:1}100%{transform:rotate(-14deg) scale(1)}}
+#ghFab{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 14px 8px;background:#ff4fb4;color:#fff;border:3px solid;border-color:#ffc2e6 #7a0049 #7a0049 #ffc2e6;box-shadow:4px 4px 0 #000;font:inherit;cursor:pointer;animation:fabBob 1.6s ease-in-out infinite;transition:opacity .2s,transform .2s}
+#ghFab b{font-size:22px;text-shadow:2px 2px 0 #7a0049;letter-spacing:2px}#ghFab small{font-size:11px}
+#ghFab .fx{display:flex;gap:2px}#ghFab:active{border-color:#7a0049 #ffc2e6 #ffc2e6 #7a0049}
+#ghFab.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+@keyframes fabBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.merow{display:flex;align-items:center;gap:10px;background:#fffbe0;border:2px solid #000;padding:8px;margin-bottom:8px}
+.spx{position:relative;margin:10px 0;padding:14px 14px 12px 64px;border:3px solid #000;box-shadow:4px 4px 0 #000;overflow:hidden}
+.spx .spi{position:absolute;left:12px;top:12px;font-size:34px;line-height:1}.spx .spl{font-size:20px;letter-spacing:1px}.spx p{margin:6px 0}.spx small{opacity:.85}
+.spx[data-sp="찐 도화"]{background:radial-gradient(circle at 20% 30%,#ffffff88 0 3px,transparent 4px) 0 0/58px 58px,radial-gradient(circle at 70% 70%,#ffd1ea88 0 4px,transparent 5px) 0 0/74px 74px,linear-gradient(135deg,#ff4fb4,#ff9ed8 60%,#ffe3f3);color:#4a0030;border-color:#c4007a;box-shadow:0 0 0 3px #fff,0 0 18px #ff4fb4,4px 4px 0 #c4007a;animation:dohwa 2.4s ease-in-out infinite}
+.spx[data-sp="찐 도화"] .spl{color:#fff;text-shadow:2px 2px 0 #c4007a}
+@keyframes dohwa{50%{box-shadow:0 0 0 3px #fff,0 0 30px #ff4fb4,4px 4px 0 #c4007a}}
+.spx[data-sp="프로 이사러"]{background:repeating-linear-gradient(45deg,#ffd400 0 14px,#111 14px 28px);color:#111}
+.spx[data-sp="프로 이사러"] p,.spx[data-sp="프로 이사러"] small,.spx[data-sp="프로 이사러"] .spl{background:#ffd400;padding:0 4px}
+.spx[data-sp="마일리지 부자"]{background:linear-gradient(180deg,#7fd3ff,#e8f7ff);border:3px dashed #005a9e;color:#003a66}.spx[data-sp="마일리지 부자"] .spl{color:#005a9e}
+.spx[data-sp="동굴 속 예술가"]{background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(160deg,#1b0b3a,#3d1a6e);color:#e9dcff;border-color:#c9a2ff}.spx[data-sp="동굴 속 예술가"] .spl{color:#ffd86b}
+.spx[data-sp="연인 한정 필살기"]{background:linear-gradient(135deg,#ff2d55,#ff7a90);color:#fff}.spx[data-sp="연인 한정 필살기"] .spl{text-shadow:2px 2px 0 #8a0020}
+.spx[data-sp="태생 보스"]{background:linear-gradient(135deg,#ffe27a,#ffb800 50%,#fff2b0);color:#3a2600;border-color:#8a6400}
+.spx[data-sp="보스 중의 보스"]{background:linear-gradient(135deg,#111,#2b2b2b);color:#ffe27a;border:4px double #ffb800}.spx[data-sp="보스 중의 보스"] .spl{color:#ffb800;text-shadow:0 0 8px #ffb800}
+.spx[data-sp="호랑이 엔진"]{background:repeating-linear-gradient(100deg,#ff8a00 0 22px,#1a1a1a 22px 30px,#ff8a00 30px 48px);color:#fff}.spx[data-sp="호랑이 엔진"] p,.spx[data-sp="호랑이 엔진"] small,.spx[data-sp="호랑이 엔진"] .spl{background:rgba(0,0,0,.65);padding:0 4px}
+.spx[data-sp="쌍칼 장군"]{background:linear-gradient(135deg,#e8edf2,#9aa7b4 50%,#f4f7fa);color:#16202b;border-color:#3a4652}
+.spx[data-sp="촉 만렙"]{background:radial-gradient(circle at 85% 50%,#39ff88 0 10px,transparent 40px),#0d0d2b;color:#c9ffe0;border-color:#39ff88}.spx[data-sp="촉 만렙"] .spl{color:#39ff88;text-shadow:0 0 8px #39ff88}
+.spx[data-sp="인복 부자"]{background:radial-gradient(circle,#fff6 2px,transparent 3px) 0 0/18px 18px,linear-gradient(135deg,#bff2b0,#fff7b8);color:#1f4a12;border-color:#2e8b1f}
+.spx[data-sp="공부 머리 인증"]{background:#1f4d3a;color:#f2f2e8;border:6px solid #8a5a2b;font-family:inherit}.spx[data-sp="공부 머리 인증"] .spl{color:#fffd9e}
+#shot{position:fixed;inset:0;background:rgba(0,0,40,.7);display:none;z-index:60;overflow:auto;padding:16px;text-align:center}#shot img{max-width:min(520px,100%);border:3px solid #000;box-shadow:4px 4px 0 #000}#shot .bar{position:sticky;top:0;display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+#dlg{position:fixed;inset:0;background:rgba(0,0,40,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
+#dlg .win{max-width:520px;width:100%;margin:0}#dlg dl{margin:0}#dlg dt{font-weight:700;color:#000080;margin-top:8px}#dlg dd{margin:2px 0 0}
+</style>
+<div id="out">
+  <div id="capHead" style="display:none;text-align:center;padding:18px 0 10px"><h1 style="margin:0;font:700 44px/1.1 'Galmuri11',monospace;color:#fffb00;text-shadow:3px 3px 0 #000">★ 내팔자 사주방 ★</h1></div>
+  <div class="win"><div class="tb">내일주캐릭터.bmp<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd hero"><div style="position:relative"><div class="pet sunk" id="pet"></div><div id="stamp"></div></div><div><div id="heroName"></div><h2 id="heroTitle"></h2><div class="tag" id="heroTag"></div><p id="heroLine" style="margin:10px 0 0"></p></div></div></div>
+
+  <div class="win" id="shareWin"><div class="tb">공유하기.exe<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd txt"><div class="seg" style="flex-wrap:wrap;gap:8px">
+      <button class="btn" type="button" id="shSave" style="font-weight:700">📜 리포트 이미지 저장</button>
+      <button class="btn" type="button" id="shText">💬 결과 글 복사</button>
+      <button class="btn" type="button" id="shLink">🔗 링크 복사</button></div>
+      <small id="shMsg" style="display:block;margin-top:6px"></small></div></div>
+
+  <div class="win"><div class="tb">나는이런사람.exe<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd txt" id="me"></div></div>
+
+  <div class="win"><div class="tb">명리1분수업.exe<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd txt" id="lesson"></div></div>
+
+  <div class="win"><div class="tb">원국표.xls<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd"><div id="chart"></div><div class="rels" id="rels"></div><div class="terms" id="terms"></div><p id="meta" style="margin:10px 0 0;font-size:13px;color:#333"></p></div></div>
+
+  <div class="win"><div class="tb">오행분포.chart<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd bars" id="oh"></div></div>
+
+  <div class="win"><div class="tb">신살도감.exe<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd txt" id="sal"></div></div>
+
+  <div class="win"><div class="tb">일주풀이.txt<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd txt" id="ilju"></div></div>
+
+  <div class="win"><div class="tb">십성분석.doc<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd txt" id="ss"></div></div>
+
+  <div class="win"><div class="tb">대운타임라인.exe<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd txt" id="dw"></div></div>
+
+  <div class="win"><div class="tb">나랑잘맞는사람.zip<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd txt" id="mt"></div></div>
+
+  <div id="capFoot" style="display:none;text-align:center;color:#fff;padding:6px 0 22px;font-size:18px;text-shadow:2px 2px 0 #000"><b id="capUrl"></b><br>@naepalja_saju</div>
+</div>
+
+<div class="win" id="ghWin" style="max-width:1000px;margin:18px auto"><div class="tb">궁합방.exe<i><b>_</b><b>□</b><b>×</b></i></div>
+    <div class="bd txt" id="gh"></div></div>
+
+<button type="button" id="ghFab" aria-label="궁합방으로 이동"><span class="fx" id="fabPets"></span><b>궁합방</b><small>연인 친구 동료 가족 · 최대 7명</small></button>
+
+<div id="shot"><div class="bar"><a class="btn" id="shotDl" download="내팔자_리포트.png" style="text-decoration:none;color:#000">💾 저장</a><button class="btn" type="button" id="shotX">닫기</button></div><img id="shotImg" alt="내팔자 리포트"></div>
+<div id="dlg"><div class="win"><div class="tb"><span id="dlgT"></span><i><b id="dlgX" style="cursor:pointer">×</b></i></div><div class="bd" id="dlgB"></div><div style="padding:0 14px 14px;text-align:right"><button class="btn" id="dlgOk" type="button">확인</button></div></div></div>
+
+<style>
+footer{text-align:center;color:#fff;text-shadow:1px 1px 0 #000;padding:10px 12px 40px;font-size:13px}
+</style>
+<footer><p>재미로 보는 사주입니다 · 입력한 정보는 이 브라우저 밖으로 나가지 않습니다</p></footer>
+
+<script>window.PG=false;</script>
+<script src="lunar.js"></script>
+<script>window.LunarLib={Solar:window.Solar,Lunar:window.Lunar};</script>
+<script src="engine.js"></script>
+<script src="sprites.js"></script>
+<script src="interp.js"></script>
+<script src="traits.js"></script>
+<script src="learn.js"></script>
+<script src="compat.js"></script>
+<script src="html2canvas.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=window.INTERP;
+let LIB=[];
+const charName=(g,z)=>`${Saju.COLOR_NAME[Saju.elOfGan(g)]} ${Saju.animalOf(z)}`;
+const pet=(g,z,s)=>Sprites.svg(Saju.elOfGan(g),z,s);
+
+// 도시 목록
+$('cities').innerHTML=Object.keys(Saju.CITIES).map(c=>`<option value="${c}">`).join('');
+const findCity=v=>{v=v.trim();if(Saju.CITIES[v]!=null)return v;return Object.keys(Saju.CITIES).find(k=>k.split(' ')[0]===v||k.startsWith(v))||null;};
+const ZH='자축인묘진사오미신유술해';
+const hourZhi=m=>ZH[Math.floor((((m+60)%1440)+1440)%1440/120)];
+const hm=m=>{m=((m%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}시 ${String(m%60).padStart(2,'0')}분`;};
+const showTz=()=>{const c=findCity($('city').value);
+  $('tzInfo').textContent=c?`${c} · 그 지역 시간대와 서머타임 자동 보정`:'목록에 있는 도시를 골라주세요 · 해외 도시 70여 곳 지원';
+  const y=+($('bd').value.replace(/\D/g,'').slice(0,4))||2000;const sd=c?Saju.solarDiff(c,y):null;
+  const tm=$('unk').checked?null:parseTime($('bt').value);
+  if(sd==null){$('tsInfo').textContent='';}
+  else if(!tm){$('tsInfo').textContent=`${c.split(' ')[0]} 기준 약 ${Math.abs(sd)}분 ${sd<0?'빼서':'더해서'} 봅니다`;}
+  else{const a=tm.h*60+tm.mi,b=a+sd,za=hourZhi(a),zb=hourZhi(b);
+    $('tsInfo').textContent=`내 경우 ${hm(a)} → 해 기준 ${hm(b)} · ${za===zb?`${za}시 그대로라 시주 변화 없음`:`${za}시에서 ${zb}시로 시주가 바뀜`}`;}
+  if(!tm){$('yjInfo').textContent='';}
+  else $('yjInfo').textContent=tm.h===23?'내 경우 밤 11시대 출생이라 이 설정에 따라 일주가 달라집니다':'내 경우 해당 없음 · 켜도 꺼도 결과가 같습니다';
+};
+['city','bd','bt'].forEach(i=>$(i).addEventListener('input',showTz));$('unk').addEventListener('change',showTz);showTz();
+
+// 라이브러리
+fetch('lib.json').then(r=>r.json()).then(d=>{LIB=d;}).catch(()=>{});
+function libFor(must,extra,n){
+  const sc=p=>{const T=p.t+' '+p.k,S=p.s;let s=0;for(const w of must){if(T.includes(w))s+=5;else if(S.includes(w))s+=3;}if(!s)return 0;for(const w of extra||[]){if(T.includes(w)||S.includes(w))s+=2;}return s;};
+  return LIB.filter(p=>p.c).map(p=>[sc(p),p]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||(b[1].d>a[1].d?1:-1)).slice(0,n||4).map(x=>x[1]);
+}
+function libBox(title,list){
+  list=list.filter(p=>p.c);
+  if(!list.length)return '';
+  return `<div class="lib sunk"><h4><span class="blink">NEW</span> ${esc(title)}</h4>${list.map(p=>`<div style="margin:8px 0"><b>${esc(p.t)}</b><p style="margin:4px 0;white-space:pre-line">${esc(p.c)}</p></div>`).join('')}</div>`;
+}
+// 오늘 일진 전광판
+{const t=Saju.todayPillar();const best=Saju.bestMatches(t,3);
+ $('mq').innerHTML=`★ 오늘의 일진 ${t.gan}${t.zhi}일 ${pet(t.gan,t.zhi,22)} ${charName(t.gan,t.zhi)}의 날 ★ 오늘 기운이 잘 맞는 일주 ${best.map(b=>`${pet(b.gan,b.zhi,22)} ${b.gan}${b.zhi} ${charName(b.gan,b.zhi)}`).join(' · ')} ★ 내 일주 캐릭터를 확인해 보세요 ★`;}
+
+const SPI={'찐 도화':'✿','프로 이사러':'🚚','마일리지 부자':'✈','동굴 속 예술가':'☾','연인 한정 필살기':'♥','태생 보스':'♛','보스 중의 보스':'♛♛','호랑이 엔진':'🐯','쌍칼 장군':'⚔','촉 만렙':'◉','인복 부자':'☘','공부 머리 인증':'✎'};
+const REL=['천간합','육합','삼합','충','원진','상생','상극'];
+function relSpan(txt){const w=txt.trim().split(' ');const t=w[w.length-1];if(!REL.includes(t))return esc(txt);return `<span class="term" data-term="${t}" data-pair="${esc(w[0])}">${esc(txt)}</span>`;}
+function parseDate(s){const d=s.replace(/\D/g,'');if(d.length!==8)return null;return{y:+d.slice(0,4),m:+d.slice(4,6),d:+d.slice(6,8)};}
+function parseTime(s){const d=s.replace(/\D/g,'');if(d.length<3)return null;const h=+d.slice(0,d.length-2),mi=+d.slice(-2);if(h>23||mi>59)return null;return{h,mi};}
+
+$('unk').addEventListener('change',()=>{$('bt').disabled=$('unk').checked;});
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();$('err').textContent='';
+  const dt=parseDate($('bd').value);if(!dt||dt.y<1900||dt.y>2100||dt.m<1||dt.m>12||dt.d<1||dt.d>31){$('err').textContent='생년월일은 숫자 8자리로 적어주세요 예 19960912';return;}
+  let tm=null;if(!$('unk').checked){tm=parseTime($('bt').value);if(!tm){$('err').textContent='태어난 시각은 4자리로 적어주세요 예 0830 모르면 시간 모름';return;}}
+  const opt={cal:$('cal').value,...dt,h:tm?tm.h:null,mi:tm?tm.mi:0,gender:$('gm').checked?'m':'f',city:findCity($('city').value),trueSolar:$('ts').checked,yaja:$('yj').checked};
+  if(!opt.city){$('err').textContent='태어난 도시를 목록에서 골라주세요';return;}
+  let r;try{r=Saju.calc(opt);}catch(x){$('err').textContent='날짜를 확인해 주세요 음력 윤달이 없는 달일 수 있습니다';return;}
+  render(r,$('nm').value.trim());
+});
+
+let GH={me:{nm:'',g:'f',bd:'',bt:'',city:'서울'},cat:null,people:[{nm:'',g:'f',bd:'',bt:'',city:'서울'}],res:null};
+function drawGH(){
+  const C=window.COMPAT,me=window._me;
+  const cats=Object.entries(C.cats);
+  let h=`<p>어떤 사이인지 먼저 골라주세요 · 같은 궁합도 관계에 따라 풀이가 달라집니다</p><div class="cats">${cats.map(([k,n])=>`<button class="btn ${GH.cat===k?'on':''}" type="button" data-cat="${k}">${n}</button>`).join('')}</div>`;
+  if(GH.cat){
+    const md0=me&&me.r.cols.day;
+    h+=`<b>나</b> <small>${me?'위 명식에서 가져옴':'내 정보부터 적어주세요'}</small>`+(me?`<div class="merow">${pet(md0.gan,md0.zhi,40)}<b>${esc(me.name||'나')}</b><span>${md0.gan}${md0.zhi}일주 · ${charName(md0.gan,md0.zhi)}</span></div>`:`<div class="ppl"><div class="prow">
+      <input class="sunk" data-m="nm" placeholder="내 이름" value="${esc(GH.me.nm)}">
+      <select class="sunk" data-m="g"><option value="f" ${GH.me.g==='f'?'selected':''}>여자</option><option value="m" ${GH.me.g==='m'?'selected':''}>남자</option></select>
+      <input class="sunk" data-m="bd" inputmode="numeric" placeholder="생년월일 19970305" value="${esc(GH.me.bd)}">
+      <input class="sunk" data-m="bt" inputmode="numeric" placeholder="시각 0830" value="${esc(GH.me.bt)}">
+      <input class="sunk" data-m="city" list="cities" placeholder="도시" value="${esc(GH.me.city)}"><span></span></div></div>`);
+    h+=`<b>${C.cats[GH.cat]} 정보 입력</b> <small>최대 6명 · 시각은 몰라도 됩니다</small><div class="ppl">${GH.people.map((p,i)=>`<div class="prow">
+      <input class="sunk" data-i="${i}" data-f="nm" placeholder="이름" value="${esc(p.nm)}">
+      <select class="sunk" data-i="${i}" data-f="g"><option value="f" ${p.g==='f'?'selected':''}>여자</option><option value="m" ${p.g==='m'?'selected':''}>남자</option></select>
+      <input class="sunk" data-i="${i}" data-f="bd" inputmode="numeric" placeholder="생년월일 19970305" value="${esc(p.bd)}">
+      <input class="sunk" data-i="${i}" data-f="bt" inputmode="numeric" placeholder="시각 0830" value="${esc(p.bt)}">
+      <input class="sunk" data-i="${i}" data-f="city" list="cities" placeholder="도시" value="${esc(p.city)}">
+      <button class="btn x" type="button" data-del="${i}" ${GH.people.length<2?'disabled':''}>×</button></div>`).join('')}</div>
+      <div class="seg"><button class="btn" type="button" id="ghAdd" ${GH.people.length>=6?'disabled':''}>+ 사람 추가</button><button class="btn" type="button" id="ghGo" style="font-weight:700">궁합 분석 ▶</button></div><p class="err" id="ghErr"></p><div id="ghRes"></div>`;
+  }
+  $('gh').innerHTML=h;
+  $('gh').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{GH.cat=b.dataset.cat;drawGH();if(GH.res)runGH();});
+  $('gh').querySelectorAll('[data-f]').forEach(el=>el.oninput=el.onchange=()=>{GH.people[+el.dataset.i][el.dataset.f]=el.value;});
+  $('gh').querySelectorAll('[data-m]').forEach(el=>el.oninput=el.onchange=()=>{GH.me[el.dataset.m]=el.value;});
+  $('gh').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{GH.people.splice(+b.dataset.del,1);drawGH();});
+  if($('ghAdd'))$('ghAdd').onclick=()=>{GH.people.push({nm:'',g:'f',bd:'',bt:'',city:'서울'});drawGH();};
+  if($('ghGo'))$('ghGo').onclick=runGH;
+  if(GH.res)runGH(true);
+}
+function flowBar(fl){const c={충전:'#33c26b',소모:'#ff8a3d',압박:'#8a63d2'};return `<span style="display:flex;height:14px;border:2px solid #000;margin:4px 0;max-width:320px">${Object.entries(fl.f).filter(x=>x[1]).map(([k,v])=>`<i title="${k} ${v}" style="flex:${v};background:${c[k]}"></i>`).join('')}</span>`;}
+function seePerson(p){
+  $('nm').value=p.nm||'';$(p.g==='m'?'gm':'gf').checked=true;$('cal').value='solar';$('bd').value=p.bd;$('bt').value=p.bt||'';$('unk').checked=!p.bt.trim();$('city').value=p.city||'서울';
+  window._viewOther=true;$('f').requestSubmit();
+}
+function runGH(quiet){
+  const C=window.COMPAT,cat=GH.cat;const list=[];
+  const one=(p,who)=>{
+    const dt=parseDate(p.bd);if(!dt){if(!quiet)$('ghErr').textContent=`${who} 생년월일을 숫자 8자리로 적어주세요`;return null;}
+    const tm=p.bt.trim()?parseTime(p.bt):null;if(p.bt.trim()&&!tm){if(!quiet)$('ghErr').textContent=`${who} 시각을 4자리로 적어주세요`;return null;}
+    const city=findCity(p.city||'서울')||'서울';
+    try{return Saju.calc({cal:'solar',...dt,h:tm?tm.h:null,mi:tm?tm.mi:0,gender:p.g,city,trueSolar:$('ts').checked,yaja:$('yj').checked});}catch(e){if(!quiet)$('ghErr').textContent=`${who} 날짜를 확인해 주세요`;return null;}
+  };
+  let me=window._me;
+  if(!me){const r=one(GH.me,'내');if(!r)return;me={r,name:GH.me.nm.trim()||'나'};}
+  for(const [i,p] of GH.people.entries()){const r=one(p,`${i+1}번째 사람`);if(!r)return;list.push({name:p.nm.trim()||`${i+1}번째 사람`,r});}
+  $('ghErr').textContent='';GH.res=true;
+  const md=me.r.cols.day,myName=me.name||'나';
+  const T=x=>{const w=x.split(' ');return relSpan(x);};
+  let out=list.map(o=>{const A=C.analyze(me.r,o.r,cat),od=o.r.cols.day;
+    return `<div class="pc"><div class="duo">${pet(md.gan,md.zhi,56)}<b>${esc(myName)}</b><span>×</span>${pet(od.gan,od.zhi,56)}<b>${esc(o.name)}</b><span>${od.gan}${od.zhi}일주 · ${charName(od.gan,od.zhi)}</span></div>
+      <p style="margin:10px 0 0"><span class="big">${A.score}</span> <b style="font-size:20px">${A.grade}</b> · ${C.cats[cat]} 궁합</p>
+      <dl><dt>${esc(window.LEARN.J(o.name,'는','은'))} 나에게 <span class="ssk" data-ss="${A.toMe}">${A.toMe}</span></dt><dd>${A.t.toMe}</dd>
+      <dt>나는 ${esc(o.name)}에게 <span class="ssk" data-ss="${A.toThem}">${A.toThem}</span></dt><dd>${A.t.toThem}</dd>
+      <dt>속마음 궁합 · 일지 ${md.zhi} ${od.zhi} ${A.zk==='없음'||A.zk==='같음'?A.zk==='같음'?'같은 글자':'특별한 관계 없음':`<span class="term" data-term="${A.zk}" data-pair="${md.zhi}${od.zhi}">${A.zk}</span>`}</dt><dd>${A.t.zhi}</dd>
+      <dt>첫인상 끌림</dt><dd>${A.attract.length?A.attract.map(x=>`<span class="term" data-term="천간합">${x}</span>`).join(' · ')+' · 처음부터 묘하게 끌리는 인연':'천간합은 없음 · 첫눈에 반하기보다 알아갈수록 좋아지는 사이'}</dd>
+      <dt>서로 채워주는 기운</dt><dd>${A.fill.length?`${esc(window.LEARN.J(o.name,'가','이'))} 나에게 없는 ${A.fill.map(e=>C.EL[e]).join(' ')} 기운을 채워줌`:'상대가 내 빈칸을 채워주진 않음'}${A.fillBack.length?` · 내가 ${esc(o.name)}에게 없는 ${A.fillBack.map(e=>C.EL[e]).join(' ')} 기운을 채워줌`:''}</dd>
+      <dt>기운 흐름 · ${esc(myName)} ${A.flow.k} / ${esc(o.name)} ${A.back.k}</dt><dd>${flowBar(A.flow)}${C.flowTxt[A.flow.k]}<br><small>${esc(o.name)} 사주 글자 중 나를 채워주는 글자 ${A.flow.f.충전}개 · 내가 힘을 써야 하는 글자 ${A.flow.f.소모}개 · 나를 누르는 글자 ${A.flow.f.압박}개</small></dd>
+      ${A.why.length?`<dt>일주끼리</dt><dd>${A.why.map(relSpan).join(' · ')}</dd>`:''}</dl>
+      <button class="btn" type="button" data-see="${list.indexOf(o)}" style="margin-top:10px">${esc(o.name)} 사주 자세히 보기 ▶</button>
+      ${libBox(`${A.toMe} 궁합 이야기`,libFor([A.toMe+'',od.gan+od.zhi,A.flow.k==='빨림'?'빨리':A.flow.k,A.zk==='없음'?'궁합':A.zk],[C.cats[cat],'궁합','기운'],3))}</div>`;}).join('');
+  if(list.length>=2){const G=C.group([{name:myName,r:me.r},...list],cat);
+    const pd=n=>n===myName?md:list.find(x=>x.name===n).r.cols.day;
+    const pairLine=(p,open)=>`<details ${open?'open':''} style="margin:6px 0;background:#fff;border:2px solid #808080;padding:6px 8px"><summary style="cursor:pointer">${pet(pd(p.a.name).gan,pd(p.a.name).zhi,26)} ${esc(p.a.name)} × ${pet(pd(p.b.name).gan,pd(p.b.name).zhi,26)} ${esc(p.b.name)} · <b style="color:#ff00aa">${p.s}점 ${p.A.grade}</b></summary>
+      <p style="margin:6px 0">${esc(LEARN.J(p.b.name,'는','은'))} ${esc(p.a.name)}에게 <span class="ssk" data-ss="${p.A.toMe}">${p.A.toMe}</span> · ${p.A.t.toMe}</p>
+      <p style="margin:6px 0">${esc(LEARN.J(p.a.name,'는','은'))} ${esc(p.b.name)}에게 <span class="ssk" data-ss="${p.A.toThem}">${p.A.toThem}</span> · ${p.A.t.toThem}</p>
+      <p style="margin:6px 0">속마음 ${p.A.zk==='없음'||p.A.zk==='같음'?(p.A.zk==='같음'?'같은 글자':'특별한 관계 없음'):`<span class="term" data-term="${p.A.zk}">${p.A.zk}</span>`} · ${p.A.t.zhi}</p>
+      <p style="margin:6px 0">기운 흐름 ${esc(p.a.name)} ${p.A.flow.k} / ${esc(p.b.name)} ${p.A.back.k}</p></details>`;
+    const miss=Object.entries(G.tot).filter(x=>!x[1]).map(x=>C.EL[x[0]]);const most=Object.entries(G.tot).sort((a,b)=>b[1]-a[1])[0];
+    if(cat==='love'){
+      const rk=G.pairs.filter(p=>p.me);
+      out+=`<div class="pc" style="box-shadow:4px 4px 0 #000080"><h3 style="margin-top:0">${esc(myName)}의 연인 후보 순위</h3>${rk.map((p,i)=>`<p style="margin:6px 0"><b style="font-size:20px;color:#ff00aa">${i+1}위</b> ${pet(pd(p.b.name).gan,pd(p.b.name).zhi,30)} <b>${esc(p.b.name)}</b> ${p.s}점 ${p.A.grade} · ${C.flowTxt[p.A.flow.k].split(' · ')[0]}</p>`).join('')}</div>`;
+    }else{
+      const others=G.pairs.filter(p=>!p.me);const best=G.pairs[0],worst=G.pairs[G.pairs.length-1];
+      out+=`<div class="pc" style="box-shadow:4px 4px 0 #000080"><h3 style="margin-top:0">우리 ${C.cats[cat]} 모임 분석 · ${list.length+1}명</h3>
+      <p style="margin:0 0 10px"><span class="big">${G.score}</span> <b style="font-size:20px">${G.grade}</b> · 모임 점수 <small>모든 짝 ${G.pairs.length}쌍 궁합 평균</small></p>
+      <b>모임 속 역할</b><div class="roles" style="margin:8px 0">${G.roles.map(x=>{const pp=pd(x.name);return `<div>${pet(pp.gan,pp.zhi,48)}<b style="display:block">${esc(x.name)}</b><b style="color:#ff00aa">${x.role[0]}</b><small style="display:block">${x.role[1]}</small></div>`;}).join('')}</div>
+      <p><b>제일 잘 맞는 짝</b> ${esc(best.a.name)} × ${esc(best.b.name)} · ${best.s}점</p>
+      <p><b>제일 부딪히는 짝</b> ${esc(worst.a.name)} × ${esc(worst.b.name)} · ${worst.s}점</p>
+      <p><b>모임 배터리</b> 제일 충전받는 사람 ${esc(G.bat[0].name)} · 제일 기 빨리는 사람 ${esc(G.bat[G.bat.length-1].name)}</p>
+      <p><b>모임 기운</b> ${C.EL[most[0]]} 기운이 ${most[1]}개로 가장 많은 모임${miss.length?` · ${miss.join(' ')} 기운이 아무에게도 없어서 그 역할을 맡을 사람이 필요함`:' · 다섯 기운이 다 있는 균형 잡힌 모임'}</p>
+      ${others.length?`<h4 style="margin:14px 0 4px">멤버끼리 궁합 · ${others.length}쌍</h4>${others.map((p,i)=>pairLine(p,i===0)).join('')}`:''}</div>`;
+    }}
+  GH.list=list;$('ghRes').innerHTML=out+libBox('궁합 이야기 더 보기',libFor(['궁합','흡수','빨리','기 빨'],[C.cats[cat]],4));
+  $('ghRes').querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>seePerson(GH.people[+b.dataset.see]));
+}
+const SITE=/claude|localhost|usercontent|127\.0/.test(location.hostname)?'https://naepalja-saju.netlify.app':location.origin+location.pathname.replace(/index\.html$/,'');
+let LAST=null;
+function shareText(){const {r,name}=LAST,d=r.cols.day,SS=Saju.shinsal(r.cols),t=Saju.todayPillar(),tm=Saju.match(t,{gan:d.gan,zhi:d.zhi});
+  const sp=Object.values(SS.special).map(x=>x.label);
+  return `★ 내팔자 사주방 ★
+${name?name+' 님은':'나는'} ${d.gan}${d.zhi}일주 ${charName(d.gan,d.zhi)}
+${I.gan[d.gan].base}
+${sp.length?'\n특별 신살 '+sp.join(' · '):''}
+오행 ${Object.entries(r.ohaeng).map(([k,v])=>k+v).join(' ')}
+오늘 ${t.gan}${t.zhi}일과 궁합 ${tm.score}점
+
+내 일주 캐릭터 찾기 👉 ${SITE}`;}
+async function copyTxt(txt,msg){try{await navigator.clipboard.writeText(txt);$('shMsg').textContent=msg;}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('shMsg').textContent=msg;}catch(_){$('shMsg').textContent='복사가 막혀 있는 환경입니다';}ta.remove();}}
+async function saveReport(){const b=$('shSave');b.disabled=true;b.textContent='⌛ 만드는 중';
+  $('capHead').style.display='block';$('capFoot').style.display='block';$('capUrl').textContent=SITE.replace(/^https?:\/\//,'');
+  try{await document.fonts.ready;const el=$('out'),w=el.offsetWidth,h=el.scrollHeight;const sc=Math.min(2,Math.sqrt(15e6/(w*h)));
+    const cv=await html2canvas(el,{backgroundColor:'#7b4dff',scale:sc,useCORS:true,ignoreElements:e=>e.id==='shareWin'||e.id==='ghFab'});
+    const blob=await new Promise(res=>cv.toBlob(res,'image/png'));const file=new File([blob],'내팔자_리포트.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&/Mobi|iPhone|Android/.test(navigator.userAgent)){try{await navigator.share({files:[file],title:'내팔자 사주방',text:'내 일주 캐릭터 찾기 '+SITE});$('shMsg').textContent='';return;}catch(e){}}
+    const url=URL.createObjectURL(blob);$('shotImg').src=url;$('shotDl').href=url;$('shot').style.display='block';
+  }catch(e){$('shMsg').textContent='이미지를 만들지 못했습니다 '+e.message;}
+  finally{$('capHead').style.display='none';$('capFoot').style.display='none';b.disabled=false;b.textContent='📜 리포트 이미지 저장';}}
+$('shSave').onclick=saveReport;
+$('shText').onclick=()=>copyTxt(shareText(),'결과 글을 복사했습니다 · 카톡이나 스레드에 붙여넣기');
+$('shLink').onclick=()=>copyTxt(SITE,'링크를 복사했습니다');
+$('shotX').onclick=()=>{$('shot').style.display='none';};
+function render(r,name){LAST={r,name};
+  $('out').style.display='block';
+  const c=r.cols,d=c.day,g=r.input.gender,G=I.gan[d.gan];
+  // hero
+  $('pet').innerHTML=pet(d.gan,d.zhi,150);
+  $('heroName').textContent=name?`${name} 님의 일주`:'당신의 일주';
+  $('heroTitle').textContent=`${d.gan}${d.zhi}일주 · ${charName(d.gan,d.zhi)}`;
+  $('heroTag').textContent=`${d.gan}${d.ganEl} ${G.img}`;
+  $('heroLine').textContent=G.base;
+  {const t=Saju.todayPillar(),tm=Saju.match(t,{gan:d.gan,zhi:d.zhi}),top=Saju.bestMatches(t,8).some(b=>b.gan===d.gan&&b.zhi===d.zhi);
+   $('stamp').innerHTML=(top||tm.score>=70)?`<div class="st"><div>오늘 일주<br>좋으신데요<small>${t.gan}${t.zhi}일 ${tm.score}점</small></div></div>`:'';
+   document.querySelectorAll('#heroToday').forEach(x=>x.remove());
+   $('heroLine').insertAdjacentHTML('afterend',`<p id="heroToday" style="margin:6px 0 0;font-size:13px">오늘 ${t.gan}${t.zhi}일과 궁합 ${tm.score}점${tm.why.length?' · '+tm.why.map(relSpan).join(' · '):''}</p>`);}
+  // 신살 + 특징
+  const SS=Saju.shinsal(c),T=window.TRAITS,PN={year:'년주',month:'월주',day:'일주',time:'시주'};
+  const flags=new Set(Object.keys(SS.list));if(SS.realDohwa)flags.add('realDohwa');
+  Object.entries(r.ohaeng).forEach(([k,v])=>{if(v>=3)flags.add('many'+k);});
+  const combos=T.combos.filter(cb=>cb.need.every(n=>flags.has(n))).slice(0,3);
+  const chips=[...Object.entries(r.ohaeng).filter(x=>x[1]>=3).map(x=>`${x[0]} 많은 사주`),...Object.keys(SS.list).map(n=>SS.special[n]?SS.special[n].label:n)];
+  const ssTop=Object.entries(r.ssCount).sort((a,b)=>b[1]-a[1])[0];
+  $('me').innerHTML=`<div class="chips">${chips.map(x=>`<span class="${Object.values(SS.special).some(v=>v.label===x)?'hot':''}">${x}</span>`).join('')||'<span>무난한 균형형</span>'}</div>
+   ${combos.map(cb=>`<div class="combo"><b>${cb.t}</b>${cb.d}</div>`).join('')}
+   ${combos.length?'':`<div class="combo"><b>${G.img} 같은 ${ssTop?ssTop[0]:''} 체질</b>${T.ss[ssTop[0]].p}</div>`}
+   ${Object.entries(r.ohaeng).filter(x=>x[1]>=3).map(x=>`<p><b>${x[0]} 많은 사주</b> ${T.many[x[0]]}</p>`).join('')}
+   ${Object.entries(r.ohaeng).filter(x=>!x[1]).map(x=>`<p><b>${x[0]} 없는 사주</b> ${T.none[x[0]]}</p>`).join('')}
+   ${libBox('이런 사주 이야기',libFor([...Object.entries(r.ohaeng).filter(x=>x[1]>=3&&x[0]==='수').map(()=>'물이 많'),...(SS.list['도화살']?['도화']:[]),...(SS.list['괴강살']?['괴강']:[]),...(SS.list['홍염살']?['홍염']:[]),...(SS.list['화개살']?['화개']:[])],['성격','연애'],4))}`;
+  const salKeys=Object.keys(SS.list);
+  const lvl=n=>SS.special[n]?2:SS.list[n].some(a=>a.at==='day'||a.at==='month')?1:0;
+  const card=n=>{const t=T.sal[n];const at=SS.list[n];
+    const posTxt=at.map(a=>`${PN[a.at]}${t.pos[a.at]?` · ${t.pos[a.at]}`:''}`).join(' / ');
+    const spx=SS.special[n];
+    return `<div class="sal"><b>${n}${spx?` <em>${spx.label}</em>`:''}</b> <small>${t.e}</small><p style="margin:6px 0">${t.d}</p><small>자리 ${posTxt}</small>${spx?`<div class="spx" data-sp="${spx.label}"><span class="spi">${SPI[spx.label]||'★'}</span><b class="spl">${spx.label}</b><p>${T.special[spx.label]||''}</p><small>기준 ${spx.rule} · 내 사주 ${spx.mine}</small></div>`:''}<div class="how"><b>왜 나왔나</b> ${at.map(a=>`${PN[a.at]}: ${a.why}`).join(' / ')}</div></div>`;};
+  const G2=salKeys.filter(n=>lvl(n)===2),G1=salKeys.filter(n=>lvl(n)===1),G0=salKeys.filter(n=>lvl(n)===0);
+  $('sal').innerHTML=salKeys.length?`<p>내 사주에 들어 있는 <span class="term" data-term="신살">신살</span> ${salKeys.length}개 · 신살은 누구나 몇 개씩 있어서 개수보다 어느 자리에 얼마나 겹쳤는지가 중요합니다</p>
+    <p style="margin:4px 0 10px"><b style="color:#ff00aa">세게 작동 ${G2.length}</b> · <b style="color:#000080">존재감 있음 ${G1.length}</b> · <b style="color:#666">살짝 묻어 있음 ${G0.length}</b></p>`
+    +(G2.length?`<h4 style="margin:10px 0 4px;color:#ff00aa">세게 작동하는 신살 · 겹치거나 핵심 자리에 있음</h4>`+G2.map(card).join(''):'')
+    +(G1.length?`<h4 style="margin:14px 0 4px;color:#000080">존재감 있는 신살 · 일지나 월지에 있음</h4>`+G1.map(card).join(''):'')
+    +(G0.length?`<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:#555">살짝 묻어 있는 신살 ${G0.length}개 · 년지나 시지에 하나씩 · ${G0.join(' ')}</summary>${G0.map(card).join('')}</details>`:'')
+    
+    +libBox('신살 이야기 더 보기',libFor([...salKeys.map(n=>n.replace('살','').replace('관','')),'신살'],['연애'],5))
+    :'<p>눈에 띄는 신살이 없는 담백한 사주입니다</p>';
+  // chart
+  const K=['time','day','month','year'],H={time:'시주',day:'일주',month:'월주',year:'년주'};
+  const cell=(p,f)=>p?f(p):'<td>-</td>';
+  $('chart').innerHTML=`<table class="chart"><tr>${K.map(k=>`<th class="term" data-term="${H[k]}">${H[k]}</th>`).join('')}</tr>
+  <tr>${K.map(k=>cell(c[k],p=>p.ganSS==='일간'?'<td>일간</td>':`<td class="ssk" data-ss="${p.ganSS}">${p.ganSS}</td>`)).join('')}</tr>
+  <tr>${K.map(k=>cell(c[k],p=>`<td class="big e${p.ganEl}${k==='day'?' me':''}">${p.gan}</td>`)).join('')}</tr>
+  <tr>${K.map(k=>cell(c[k],p=>`<td class="big e${p.zhiEl}">${p.zhi}</td>`)).join('')}</tr>
+  <tr>${K.map(k=>cell(c[k],p=>`<td class="ssk" data-ss="${p.zhiSS}">${p.zhiSS}</td>`)).join('')}</tr>
+  <tr>${K.map(k=>cell(c[k],p=>`<td style="font-size:12px">지장간 ${p.hide.join('')}</td>`)).join('')}</tr>
+  <tr>${K.map(k=>cell(c[k],p=>`<td style="font-size:12px">${p.un}</td>`)).join('')}</tr></table>`;
+  $('terms').innerHTML='<b>용어 사전</b>'+['천간','지지','일간','오행','음양','십성','지장간','12운성','천간합','육합','삼합','충','원진','신살','대운'].map(t=>`<span class="term" data-term="${t}">${t}</span>`).join('');
+  // 1분 수업
+  const LS=window.LEARN.lessons(r,I);let step=0;
+  let done=false;try{done=localStorage.getItem('myeongri_done')==='1';}catch(e){}
+  const drawL=()=>{const L=LS[step];$('lesson').innerHTML=`<div class="prog">${LS.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>
+    <p style="margin:0;font-size:13px">${step+1} / ${LS.length}교시</p><h3>${L.t}</h3><p>${esc(L.d)}</p>
+    <div class="seg"><button class="btn" type="button" id="lp" ${step?'':'disabled'}>◀ 이전</button><button class="btn" type="button" id="ln">${step<LS.length-1?'다음 교시 ▶':'수료하기 ★'}</button></div>
+    <div class="reward sunk" id="rw"></div>`;
+    drawReward();
+    $('lp').onclick=()=>{step--;drawL();};
+    $('ln').onclick=()=>{if(step<LS.length-1){step++;}else{done=true;try{localStorage.setItem('myeongri_done','1');}catch(e){}}drawL();};};
+  function drawReward(){
+    const el=$('rw');if(!el)return;
+    if(!window.PG){el.style.display='none';return;}
+    if(!done){el.innerHTML=`<b>수료 보상 · 플레이그라운드 프로필 아이템</b><p style="margin:6px 0">5교시를 마치면 ${d.gan}${d.zhi}일주 캐릭터를 플레이그라운드 프로필 사진으로 장착할 수 있습니다</p><div class="lock" style="width:96px">${pet(d.gan,d.zhi,96)}</div>`;return;}
+    let eq=false;try{eq=localStorage.getItem('pg_avatar')===d.gan+d.zhi;}catch(e){}
+    const P=Sprites.EL[Saju.elOfGan(d.gan)];
+    const PB={목:'#e6f2ff',화:'#ffe9e5',토:'#fff6d6',금:'#f3f1ec',수:'#e4e2f7'}[Saju.elOfGan(d.gan)];
+    el.innerHTML=`<b style="color:#00a800">수료 보상 열림 · 플레이그라운드 프로필 아이템</b>
+      <div class="pgc"><div class="pgd" style="--bg:${PB}"><div class="pga">${pet(d.gan,d.zhi,96)}</div></div></div>
+      <p style="margin:8px 0;font-size:13px">장착하면 플레이그라운드 프로필 사진이 ${charName(d.gan,d.zhi)}로 바뀝니다</p>
+      <button class="btn" type="button" id="eqb" ${eq?'disabled':''}>${eq?'장착 완료 ✓':'프로필에 장착'}</button>`;
+    $('eqb').onclick=()=>{try{localStorage.setItem('pg_avatar',d.gan+d.zhi);}catch(e){}drawReward();};
+  }
+  drawL();
+  const rel=Saju.relations(c);
+  $('rels').innerHTML=$('rel').checked?(rel.length?rel.map(x=>`<span class="${x.good?'g':'b'}">${H[x.a]} ${H[x.b]} ${relSpan(x.t)}</span>`).join(''):'<span>원국 안에 합과 충이 없습니다</span>'):'';
+  const S=r.input.solar;
+  $('meta').textContent=`양력 ${S.y}년 ${S.m}월 ${S.d}일${r.input.h==null?' 시간 모름':` ${String(r.input.h).padStart(2,'0')}시 ${String(r.input.mi).padStart(2,'0')}분`} · ${r.input.city}${r.input.dst?' · 서머타임 보정':''}${r.input.trueSolar?' · 진태양시':''}${r.input.yaja?' · 야자시':''}`;
+  // 오행
+  const tot=Object.values(r.ohaeng).reduce((a,b)=>a+b,0);
+  const col={목:'#2f74d1',화:'#d93a2b',토:'#d69e10',금:'#8a8578',수:'#26263a'};
+  $('oh').innerHTML=Object.entries(r.ohaeng).map(([k,v])=>`<div><b>${k}</b><i style="width:${Math.max(2,v/tot*100)}%;color:${col[k]}"></i><span>${v}</span></div>`).join('')+
+   `<p style="margin:10px 0 0">${(()=>{const s=Object.entries(r.ohaeng).sort((a,b)=>b[1]-a[1]);const zero=s.filter(x=>!x[1]).map(x=>x[0]);return `가장 많은 기운은 ${s[0][0]} ${I.el[s[0][0]]}${zero.length?` · 없는 기운은 ${zero.join(' ')}`:' · 다섯 기운이 모두 있습니다'}`;})()}</p>`;
+  // 일주
+  const iljuKey=d.gan+d.zhi;
+  $('ilju').innerHTML=`<h3>${d.gan}${d.ganEl} 일간 · ${G.img}</h3><p>${esc(G.base)}</p><p><b>${g==='m'?'남자':'여자'}일 때</b> ${esc(G[g])}</p>
+   <h3>일지 ${d.zhi} · ${Saju.animalOf(d.zhi)} 자리</h3><p>${esc(I.zhi[d.zhi])}</p>
+   ${libBox(`${iljuKey}일주 이야기 더 보기`,libFor([iljuKey,d.gan+d.ganEl,d.gan+d.ganEl.replace(/./,'')+'일간'],[g==='m'?'남자':'여자','연애','일주'],5))}`;
+  // 십성
+  const order=['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인'];
+  const max=Math.max(...order.map(k=>r.ssCount[k]||0),1);
+  const top=order.filter(k=>(r.ssCount[k]||0)===max);const none=order.filter(k=>!r.ssCount[k]);
+  $('ss').innerHTML=`<div class="bars">${order.map(k=>`<div><b class="ssk" data-ss="${k}">${k}</b><i style="width:${(r.ssCount[k]||0)/max*100}%;color:#000080"></i><span>${r.ssCount[k]||0}</span></div>`).join('')}</div>
+   <p style="font-size:13px">밑줄 친 십성마다 뜻과 성격 연애 돈 이야기가 들어 있습니다</p>
+   <h3>자리별 십성</h3><ul class="posl">${['year','month','day','time'].filter(k=>c[k]).flatMap(k=>{const T=window.TRAITS;const a=[];if(k!=='day')a.push([c[k].ganSS,'천간']);a.push([c[k].zhiSS,'지지']);return a.map(([x,w])=>`<li><b>${T.pos[k].n} ${w} <span class="ssk" data-ss="${x}">${x}</span></b> ${T.pos[k].area}에서 ${T.act[x]}이 드러남</li>`);}).join('')}</ul>
+   <h3>가장 센 십성 ${top.join(' ')}</h3>${top.map(k=>`<p><b>${k} · ${I.ss[k].k}</b> ${I.ss[k].d}</p>`).join('')}
+   ${none.length?`<h3>비어 있는 십성</h3><p>${none.join(' ')} · 이 자리는 대운과 세운에서 들어올 때 크게 체감됩니다</p>`:''}
+   ${libBox(`${top[0]} 관련 글`,libFor([...top,'십성'],[g==='m'?'남자':'여자'],4))}`;
+  // 대운
+  const yr=new Date().getFullYear();
+  const cur=r.daewoon.findIndex((x,i)=>yr>=x.startYear&&(i===r.daewoon.length-1||yr<r.daewoon[i+1].startYear));
+  $('dw').innerHTML=`<p>대운은 ${r.startAge.y}년 ${r.startAge.m}개월 무렵 처음 바뀌고 10년마다 바뀝니다</p>
+   <div class="dw">${r.daewoon.map((x,i)=>`<div class="${i===cur?'now':''}">${pet(x.gan,x.zhi,48)}<b>${x.gan}${x.zhi}</b><small>${x.startAge}세부터</small><small>${x.startYear}년</small><small>${x.ganSS}</small></div>`).join('')}</div>
+   ${cur>=0?`<h3>지금 대운 ${r.daewoon[cur].gan}${r.daewoon[cur].zhi} · ${charName(r.daewoon[cur].gan,r.daewoon[cur].zhi)}</h3><p><b>${r.daewoon[cur].ganSS}</b> ${I.dw[r.daewoon[cur].ganSS]}</p><p><b>지지 ${r.daewoon[cur].zhiSS}</b> ${I.dw[r.daewoon[cur].zhiSS]}</p>`:'<p>아직 첫 대운 전입니다</p>'}
+   ${libBox('대운 이야기 더 보기',libFor(['대운'],[cur>=0?r.daewoon[cur].ganSS:''],4))}`;
+  // 궁합
+  const best=Saju.bestMatches({gan:d.gan,zhi:d.zhi},8);
+  $('mt').innerHTML=`<p>${d.gan}${d.zhi}일주와 기운이 잘 맞는 일주 8</p>
+   <div class="mates">${best.map(b=>`<div>${pet(b.gan,b.zhi,64)}<b>${b.gan}${b.zhi}일주</b><small>${charName(b.gan,b.zhi)}</small><span class="score">${b.score}</span><small>${b.why.map(relSpan).join(' · ')}</small></div>`).join('')}</div>
+   <p style="margin-top:10px">특정 사람과의 궁합은 아래 궁합방에서 여러 명까지 자세히 볼 수 있습니다</p>
+   ${libBox('궁합 이야기 더 보기',libFor([d.gan+d.ganEl,'궁합'],[iljuKey,'일주'],4))}`;
+  if(!window._viewOther){window._me={r,name};drawGH();}window._viewOther=false;
+  $('out').scrollIntoView({behavior:'smooth'});
+  window._lastCols=c;
+}
+function openSS(k){const T=window.TRAITS,x=T.ss[k],c=window._lastCols;if(!x)return;
+  const where=c?['year','month','day','time'].filter(p=>c[p]).flatMap(p=>[(p!=='day'&&c[p].ganSS===k)?T.pos[p].n+' 천간':null,c[p].zhiSS===k?T.pos[p].n+' 지지':null]).filter(Boolean):[];
+  $('dlgT').textContent=k+'.txt';
+  $('dlgB').innerHTML=`<p style="margin:0"><b style="font-size:22px;color:#000080">${k}</b> · ${esc(I.ss[k].k)}</p><dl><dt>정체</dt><dd>${esc(x.who)}</dd><dt>이런 사람</dt><dd>${esc(x.p)}</dd><dt>연애</dt><dd>${esc(x.love)}</dd><dt>돈과 일</dt><dd>${esc(x.job)}</dd><dt>많으면</dt><dd>${esc(x.many)}</dd><dt>없으면</dt><dd>${esc(x.none)}</dd><dt>내 사주 속 자리</dt><dd>${where.length?where.join(' · '):'원국에는 없고 대운과 세운으로 들어옵니다'}</dd></dl>${(()=>{if(!c)return '';const dg=c.day.gan;for(const p of ['year','month','day','time']){if(!c[p])continue;if(p!=='day'&&c[p].ganSS===k)return `<div class="how"><b>계산 과정</b> ${T.pos[p].n} 천간 ${c[p].gan} · ${window.LEARN.why(dg,c[p].gan)} ${k}</div>`;if(c[p].zhiSS===k){const h=c[p].hide[c[p].hide.length-1];return `<div class="how"><b>계산 과정</b> ${T.pos[p].n} 지지 ${c[p].zhi}의 본기 ${h} · ${window.LEARN.why(dg,h)} ${k}</div>`;}}return '';})()}${libBox(k+' 관련 글',libFor([k],['십성'],3))}`;
+  $('dlg').style.display='flex';$('dlgOk').focus();}
+function openTerm(k,pair){const x=window.LEARN.terms[k],c=window._lastCols;if(!x)return;const pd=pair&&x.pair?x.pair(pair):'';
+  $('dlgT').textContent='용어사전 '+k+'.txt';
+  $('dlgB').innerHTML=`<p style="margin:0"><b style="font-size:22px;color:#000080">${k}</b></p><p>${esc(x.d)}</p>${pd?`<div class="how"><b>${esc(pair)}의 경우</b> ${esc(pd)}</div>`:''}${c&&!pd?`<div class="how"><b>내 사주에서는</b> ${esc(x.ex(c))}</div>`:''}`;
+  $('dlg').style.display='flex';$('dlgOk').focus();}
+document.addEventListener('click',e=>{const t=e.target.closest('.ssk');if(t)openSS(t.dataset.ss);const u=e.target.closest('.term');if(u)openTerm(u.dataset.term,u.dataset.pair);});
+const closeD=()=>{$('dlg').style.display='none';};
+$('dlgX').addEventListener('click',closeD);$('dlgOk').addEventListener('click',closeD);
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeD();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+drawGH();
+$('banPets').innerHTML=[['임','자'],['정','묘'],['병','오'],['계','유']].map(x=>pet(x[0],x[1],34)).join('');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{GH.cat=b.dataset.go;drawGH();$('ghWin').scrollIntoView({behavior:'smooth',block:'start'});});
+{const fb=$('ghFab');$('fabPets').innerHTML=[['임','자'],['정','묘'],['병','오']].map(x=>pet(x[0],x[1],26)).join('');
+ fb.onclick=()=>$('ghWin').scrollIntoView({behavior:'smooth',block:'start'});
+ const vis={};const io=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id]=e.isIntersecting);fb.classList.toggle('hide',!!(vis.ghWin||vis.ghBan));},{threshold:.15});io.observe($('ghWin'));io.observe($('ghBan'));}
+
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
