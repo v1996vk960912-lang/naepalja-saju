@@ -200,22 +200,22 @@
     const sp = {};
     const peach = cnt('자오묘유');
     if (len('도화살') && (at('도화살', 'day') || at('도화살', 'time') || len('도화살') >= 2) || peach >= 3)
-      sp['도화살'] = { label: '찐 도화', rule: '도화가 일지나 시지에 있거나 2개 이상이거나 자오묘유가 3개 이상', mine: `도화 ${len('도화살')}개 · 자오묘유 ${peach}개` };
+      sp['도화살'] = { label: '찐 도화', rule: '인기 글자(도화)가 배우자 자리나 말년 자리에 있거나 2개 이상이면 붙어요', mine: `내 사주엔 도화 ${len('도화살')}개` };
     if (len('역마살')) {
       const yk = cnt('인신사해');
       const clash = (out['역마살']).some(x => ks.some(k => k !== x.at && pair(CHUNG, cols[x.at].zhi, cols[k].zhi)));
-      if (clash) sp['역마살'] = { label: '마일리지 부자', rule: '역마 글자가 다른 글자와 충으로 부딪혀 크게 튕겨 나가는 구조', mine: `역마 ${len('역마살')}개 · 충 있음` };
-      else if (at('역마살', 'day') || at('역마살', 'month') || len('역마살') >= 2 || yk >= 3) sp['역마살'] = { label: '프로 이사러', rule: '역마가 일지나 월지에 있거나 2개 이상이거나 인신사해가 3개 이상', mine: `역마 ${len('역마살')}개 · 인신사해 ${yk}개` };
+      if (clash) sp['역마살'] = { label: '마일리지 부자', rule: '움직임 글자(역마)가 내 사주 안의 다른 글자와 정면으로 부딪혀요. 부딪힌 힘에 멀리 튕겨 나가는 그림이라 가까운 이동보다 먼 이동이 잦아요', mine: `내 사주엔 역마 ${len('역마살')}개` };
+      else if (at('역마살', 'day') || at('역마살', 'month') || len('역마살') >= 2 || yk >= 3) sp['역마살'] = { label: '프로 이사러', rule: '움직임 글자(역마)가 사회 자리나 배우자 자리에 있거나 2개 이상이면 붙어요', mine: `내 사주엔 역마 ${len('역마살')}개` };
     }
-    if (len('화개살')) { const hg = cnt('진술축미'); if (at('화개살', 'day') || len('화개살') >= 2 || hg >= 3) sp['화개살'] = { label: '동굴 속 예술가', rule: '화개가 일지에 있거나 2개 이상이거나 진술축미가 3개 이상', mine: `화개 ${len('화개살')}개 · 진술축미 ${hg}개` }; }
-    if (at('홍염살', 'day')) sp['홍염살'] = { label: '연인 한정 필살기', rule: '홍염이 배우자 자리인 일지에 있음', mine: '일지 홍염' };
-    if (at('괴강살', 'day')) sp['괴강살'] = { label: '태생 보스', rule: '일주 자체가 괴강 기둥이라 가장 강한 괴강', mine: `일주 ${cols.day.gan}${cols.day.zhi}` };
-    else if (len('괴강살') >= 2) sp['괴강살'] = { label: '보스 중의 보스', rule: '괴강 기둥이 2개 이상', mine: `괴강 ${len('괴강살')}개` };
-    if (at('백호살', 'day')) sp['백호살'] = { label: '호랑이 엔진', rule: '일주 자체가 백호 기둥', mine: `일주 ${cols.day.gan}${cols.day.zhi}` };
-    if (len('양인살') >= 2) sp['양인살'] = { label: '쌍칼 장군', rule: '양인이 2개 이상', mine: `양인 ${len('양인살')}개 · ${out['양인살'].map(x => PN[x.at]).join(' ')}` };
-    if (at('귀문관살', 'day') || (out['귀문관살'] || []).some(x => x.why.includes(cols.day.zhi))) sp['귀문관살'] = { label: '촉 만렙', rule: '귀문이 배우자 자리이자 속마음인 일지와 엮임', mine: [...new Set((out['귀문관살'] || []).map(x => x.why.slice(0, 2).split('').sort().join('')))].join(' ') + ' 귀문' };
-    if (len('천을귀인') >= 2) sp['천을귀인'] = { label: '인복 부자', rule: '천을귀인이 2개 이상', mine: `귀인 ${len('천을귀인')}개` };
-    if (at('문창귀인', 'day') || at('문창귀인', 'time')) sp['문창귀인'] = { label: '공부 머리 인증', rule: '문창이 일지나 시지에 있음', mine: out['문창귀인'].map(x => PN[x.at]).join(' ') };
+    if (len('화개살')) { const hg = cnt('진술축미'); if (at('화개살', 'day') || len('화개살') >= 2 || hg >= 3) sp['화개살'] = { label: '동굴 속 예술가', rule: '혼자만의 글자(화개)가 배우자 자리에 있거나 2개 이상이면 붙어요', mine: `내 사주엔 화개 ${len('화개살')}개` }; }
+    if (at('홍염살', 'day')) sp['홍염살'] = { label: '연인 한정 필살기', rule: '은은한 매력 글자(홍염)가 배우자 자리에 있어서 그 매력이 연인 앞에서 제일 잘 드러나요', mine: '' };
+    if (at('괴강살', 'day')) sp['괴강살'] = { label: '태생 보스', rule: '내 일주가 기 센 기둥 다섯 개(괴강) 중 하나예요. 괴강 중에서도 제일 세게 작동하는 자리예요', mine: '' };
+    else if (len('괴강살') >= 2) sp['괴강살'] = { label: '보스 중의 보스', rule: '기 센 기둥(괴강)이 내 사주에 2개 이상 있어요', mine: `내 사주엔 괴강 ${len('괴강살')}개` };
+    if (at('백호살', 'day')) sp['백호살'] = { label: '호랑이 엔진', rule: '내 일주가 힘 센 기둥 일곱 개(백호) 중 하나예요', mine: '' };
+    if (len('양인살') >= 2) sp['양인살'] = { label: '쌍칼 장군', rule: '밀어붙이는 힘 글자(양인)가 2개 이상 있어요', mine: `내 사주엔 양인 ${len('양인살')}개` };
+    if (at('귀문관살', 'day') || (out['귀문관살'] || []).some(x => x.why.includes(cols.day.zhi))) sp['귀문관살'] = { label: '촉 만렙', rule: '예민한 촉의 짝(귀문)이 속마음 자리인 일주와 엮여 있어요', mine: '' };
+    if (len('천을귀인') >= 2) sp['천을귀인'] = { label: '인복 부자', rule: '도와주는 사람 글자(천을귀인)가 2개 이상 있어요', mine: `내 사주엔 귀인 ${len('천을귀인')}개` };
+    if (at('문창귀인', 'day') || at('문창귀인', 'time')) sp['문창귀인'] = { label: '공부 머리 인증', rule: '공부 글자(문창)가 나 자신 자리나 말년 자리에 있어요', mine: '' };
     return { list: out, peach, special: sp, realDohwa: !!sp['도화살'] };
   }
   function solarDiff(city, y) { const c = CITIES[city]; if (!c) return null; return Math.round(c[0] * 4 - stdOffset(y || 2000, c[1])); }

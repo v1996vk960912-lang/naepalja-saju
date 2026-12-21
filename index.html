@@ -11,11 +11,11 @@
 <meta name="claude:search" content="내팔자 사주방은 생년월일시를 넣으면 원국표 일주 십성 대운 궁합을 보여주는 레트로 픽셀 사주 페이지입니다. 60일주를 12지 동물 픽셀 캐릭터로 그려 보여주고 결과마다 관련 사주 글 링크를 붙입니다. 2000년대 운세 사이트와 윈도우98 창 느낌의 일부러 촌스러운 디자인입니다. 만세력 사주풀이 일주 캐릭터.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2/dist/galmuri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<style>.rd{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;font-size:1.05em;line-height:1.7;letter-spacing:-.01em;word-break:keep-all}.rd .rd{font-size:1em}.rd>b,.rd>.spl,.rd>h3{font-family:'Galmuri11',monospace!important;letter-spacing:0}</style>
+<style>.rd{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;font-size:15.5px!important;line-height:1.7;letter-spacing:-.01em;word-break:keep-all}small.rd,.rd small{font-size:14px!important}.rd>b,.rd>.spl,.rd>h3{font-family:'Galmuri11',monospace!important;letter-spacing:0}</style>
 <script>(()=>{const SKIP='BUTTON,H1,H2,H3,INPUT,SELECT,TEXTAREA,OPTION,SCRIPT,STYLE,SVG,TD,TH';
 function mark(root){(root.querySelectorAll?root:document).querySelectorAll('p,div,span,small,li,label').forEach(el=>{if(el.closest('.tb,button,.mq,header,#stamp'))return;
 let own='';el.childNodes.forEach(n=>{if(n.nodeType===3)own+=n.textContent;else if(n.nodeType===1&&/^(B|I|EM|STRONG|A|SPAN|SMALL|BR)$/.test(n.tagName)&&getComputedStyle(n).display.startsWith('inline'))own+=n.textContent});
-if(own.replace(/\s/g,'').length>=20)el.classList.add('rd')})}
+if(own.replace(/\s/g,'').length>=20){el.classList.add('rd');const pa=el.parentElement;if(pa)[...pa.children].forEach(s=>{if(/^(P|SMALL)$/.test(s.tagName)||s.classList.contains('how'))s.classList.add('rd')})}})}
 const go=()=>{mark(document.body);new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1){mark(n.parentNode||n)}})}).observe(document.body,{childList:true,subtree:true})};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})()</script>
 <style>
@@ -426,6 +426,28 @@ function render(r,name){LAST={r,name};
    document.querySelectorAll('#heroToday').forEach(x=>x.remove());
    $('heroLine').insertAdjacentHTML('afterend',`<p id="heroToday" style="margin:6px 0 0;font-size:13px">오늘 ${t.gan}${t.zhi}일과 궁합 ${tm.score}점${tm.why.length?' · '+tm.why.map(relSpan).join(' · '):''}</p>`);}
   // 신살 + 특징
+
+const AN_={자:'쥐',축:'소',인:'호랑이',묘:'토끼',진:'용',사:'뱀',오:'말',미:'양',신:'원숭이',유:'닭',술:'개',해:'돼지'};
+const GE_={갑:'나무',을:'나무',병:'불',정:'불',무:'흙',기:'흙',경:'쇠',신:'쇠',임:'물',계:'물'};
+const PZ_={year:'어린 시절 자리(년주)',month:'사회 자리(월주)',day:'나와 배우자 자리(일주)',time:'말년 자리(시주)'};
+const SN_={도화:'인기 글자',역마:'움직임 글자',화개:'혼자만의 글자',홍염:'은은한 매력 글자',양인:'밀어붙이는 힘 글자',문창:'공부 글자',귀인:'도와주는 사람 글자'};
+const bat_=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28>0};
+const ye_=w=>w+(bat_(w)?'이에요':'예요');
+const zz_=z=>`${z}(${AN_[z]})`;
+const yz_=z=>zz_(z)+(bat_(AN_[z])?'이에요':'예요');
+function whyPlain(at){const G={};
+ at.forEach(a=>{let m,k;
+  if(m=a.why.match(/^(년지|일지) (.) → (...) 삼합 그룹 → (\S+) 글자는 (.)$/))k='s|'+m.slice(1).join('|');
+  else if(m=a.why.match(/^일간 (.) → (\S+) 글자는 ([^(]+?)( \(.*\))?$/))k='g|'+m[1]+m[2]+m[3];
+  else if(m=a.why.match(/^(..)는 (\S+) (\S+) (기둥|쌍) 중 하나$/))k='t|'+(m[4]==='쌍'?'pair':a.why);
+  else {m=null;k='r|'+a.why}
+  (G[k]=G[k]||{m,raw:a.why,ps:[]}).ps.push(a.at)});
+ return Object.entries(G).map(([k,g])=>{const where=g.ps.map(p=>PZ_[p]).join(' · ');const m=g.m;
+  if(k[0]==='s'){const [,b,z,grp,nm,t]=m;return `${b==='년지'?'태어난 해':'태어난 날'} 글자는 ${yz_(z)}. 이 글자는 ${grp.split('').map(zz_).join(' ')} 셋이 한 팀이고 이 팀의 ${SN_[nm]||nm}(${nm})는 ${yz_(t)}. 그 글자가 내 ${where}에 있어서 나왔어요`}
+  if(k[0]==='g'){const [,g0,nm,t]=m;return `나를 뜻하는 글자는 ${g0}(${GE_[g0]})${bat_(GE_[g0])?'이에요':'예요'}. ${g0}에게 ${SN_[nm]||nm}(${nm})는 ${t.trim().split(' ').map(zz_).join(' 또는 ')}인데 그 글자가 내 ${where}에 있어서 나왔어요`}
+  if(k==='t|pair'){const z=m[1];return `${zz_(z[0])}와 ${zz_(z[1])}가 한 사주에 같이 있으면 예민한 촉의 짝(귀문)이라고 불러요. 이 짝이 내 사주에 있어서 나왔어요`}
+  if(k[0]==='t'){const [,gz,nm,cnt]=m;return `내 ${where} 기둥 ${gz}${bat_(gz)?'이':'가'} ${nm}에 해당하는 ${cnt} 기둥 중 하나라서 나왔어요`}
+  return `${where}: ${g.raw}`}).join('<br>')}
   const SS=Saju.shinsal(c),T=window.TRAITS,PN={year:'년주',month:'월주',day:'일주',time:'시주'};
   const flags=new Set(Object.keys(SS.list));if(SS.realDohwa)flags.add('realDohwa');
   Object.entries(r.ohaeng).forEach(([k,v])=>{if(v>=3)flags.add('many'+k);});
@@ -443,7 +465,7 @@ function render(r,name){LAST={r,name};
   const card=n=>{const t=T.sal[n];const at=SS.list[n];
     const posTxt=at.map(a=>`${PN[a.at]}${t.pos[a.at]?` · ${t.pos[a.at]}`:''}`).join(' / ');
     const spx=SS.special[n];
-    return `<div class="sal"><b>${n}${spx?` <em>${spx.label}</em>`:''}</b> <small>${t.e}</small><p style="margin:6px 0">${t.d}</p><small>자리 ${posTxt}</small>${spx?`<div class="spx" data-sp="${spx.label}"><span class="spi">${SPI[spx.label]||'★'}</span><b class="spl">${spx.label}</b><p>${T.special[spx.label]||''}</p><small>기준 ${spx.rule} · 내 사주 ${spx.mine}</small></div>`:''}<div class="how"><b>왜 나왔나</b> ${at.map(a=>`${PN[a.at]}: ${a.why}`).join(' / ')}</div></div>`;};
+    return `<div class="sal"><b>${n}${spx?` <em>${spx.label}</em>`:''}</b> <small>${t.e}</small><p style="margin:6px 0">${t.d}</p><small>자리 ${posTxt}</small>${spx?`<div class="spx" data-sp="${spx.label}"><span class="spi">${SPI[spx.label]||'★'}</span><b class="spl">${spx.label}</b><p>${T.special[spx.label]||''}</p><small>${spx.rule}${spx.mine?` · ${spx.mine}`:''}</small></div>`:''}<div class="how"><b>왜 나왔나</b> ${whyPlain(at)}</div></div>`;};
   const G2=salKeys.filter(n=>lvl(n)===2),G1=salKeys.filter(n=>lvl(n)===1),G0=salKeys.filter(n=>lvl(n)===0);
   $('sal').innerHTML=salKeys.length?`<p>내 사주에 들어 있는 <span class="term" data-term="신살">신살</span> ${salKeys.length}개 · 신살은 누구나 몇 개씩 있어서 개수보다 어느 자리에 얼마나 겹쳤는지가 중요합니다</p>
     <p style="margin:4px 0 10px"><b style="color:#ff00aa">세게 작동 ${G2.length}</b> · <b style="color:#000080">존재감 있음 ${G1.length}</b> · <b style="color:#666">살짝 묻어 있음 ${G0.length}</b></p>`
