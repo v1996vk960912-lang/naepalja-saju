@@ -11,7 +11,16 @@
 <meta name="claude:search" content="내팔자 사주방은 생년월일시를 넣으면 원국표 일주 십성 대운 궁합을 보여주는 레트로 픽셀 사주 페이지입니다. 60일주를 12지 동물 픽셀 캐릭터로 그려 보여주고 결과마다 관련 사주 글 링크를 붙입니다. 2000년대 운세 사이트와 윈도우98 창 느낌의 일부러 촌스러운 디자인입니다. 만세력 사주풀이 일주 캐릭터.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2/dist/galmuri.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<style>.rd{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;font-size:15.5px!important;line-height:1.7;letter-spacing:-.01em;word-break:keep-all}small.rd,.rd small{font-size:14px!important}.rd>b,.rd>.spl,.rd>h3{font-family:'Galmuri11',monospace!important;letter-spacing:0}</style>
+<style>.rd{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;font-size:15.5px!important;line-height:1.7;letter-spacing:-.01em;word-break:keep-all}small.rd,.rd small{font-size:14px!important}.rd>b,.rd>.spl,.rd>h3{font-family:'Galmuri11',monospace!important;letter-spacing:0}
+.ssgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:10px 0}
+.ssc{position:relative;background:#fff;border:2px solid #000080;box-shadow:3px 3px 0 #000080;padding:8px 4px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
+.ssc .ico{font-size:26px;line-height:1}.ssc b{font-size:13px;color:#000080}.ssc small{font-size:11px;color:#666}.ssc em{font-style:normal;color:#ff00aa;font-size:13px;letter-spacing:1px}
+.ssc.off{background:#e6e6e6;border-color:#999;box-shadow:3px 3px 0 #999;filter:grayscale(1);opacity:.75}.ssc.off em{color:#888}
+.ssc.top{background:#fffbe0;border-color:#ff00aa;box-shadow:3px 3px 0 #ff00aa}.ssc i{position:absolute;top:-9px;right:-6px;background:#ff00aa;color:#fff;font:700 10px 'Galmuri11',monospace;padding:1px 5px;font-style:normal}
+.bars .donut,.donut{display:flex!important;grid-template-columns:none;gap:18px;align-items:center;flex-wrap:wrap;margin:8px 0}.bars .donut .ring,.donut .ring{margin:0;grid-template-columns:1fr!important;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;border:3px solid #000;box-shadow:4px 4px 0 #000}
+.bars .donut .hole,.donut .hole{margin:0;grid-template-columns:1fr!important;gap:0!important;width:72px;height:72px;border-radius:50%;background:#c0c0c0;border:3px solid #000;display:grid;place-items:center;align-content:center}.donut .hole b{font-size:22px;line-height:1}.donut .hole small{font-size:11px}
+.donut ul{list-style:none;margin:0;padding:0;flex:1;min-width:160px}.donut li{display:grid;grid-template-columns:14px 34px 1fr 18px;gap:6px;align-items:center;margin:4px 0}.donut li i{width:14px;height:14px;border:2px solid #000;background-image:none}.donut li em{font-style:normal}.donut li span{letter-spacing:2px;font-size:12px}.donut li.zero{opacity:.5}
+</style>
 <script>(()=>{const SKIP='BUTTON,H1,H2,H3,INPUT,SELECT,TEXTAREA,OPTION,SCRIPT,STYLE,SVG,TD,TH';
 function mark(root){(root.querySelectorAll?root:document).querySelectorAll('p,div,span,small,li,label').forEach(el=>{if(el.closest('.tb,button,.mq,header,#stamp'))return;
 let own='';el.childNodes.forEach(n=>{if(n.nodeType===3)own+=n.textContent;else if(n.nodeType===1&&/^(B|I|EM|STRONG|A|SPAN|SMALL|BR)$/.test(n.tagName)&&getComputedStyle(n).display.startsWith('inline'))own+=n.textContent});
@@ -114,7 +123,7 @@ form input[type=text],form select{font:inherit;font-size:16px;padding:8px;min-he
 .lib{margin-top:10px;padding:10px}.lib h4{margin:0 0 6px;font-size:14px}.lib li{margin:4px 0}.lib small{color:#555}
 .dw{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory}
 .dw div{flex:0 0 96px;text-align:center;padding:6px 2px;background:#fff;border:2px solid #808080;scroll-snap-align:start}
-.dw div.now{border-color:#ff00aa;background:#fff0fb;box-shadow:3px 3px 0 #ff00aa}
+.dw div b{font-size:15px;white-space:nowrap}.dw div.now{border-color:#ff00aa;background:#fff0fb;box-shadow:3px 3px 0 #ff00aa}
 .dw b{display:block;font-size:20px}.dw small{display:block;font-size:12px;color:#444}
 .mates{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .mates div{background:#fff;border:2px solid #808080;padding:8px;text-align:center}
@@ -412,6 +421,30 @@ $('shSave').onclick=saveReport;
 $('shText').onclick=()=>copyTxt(shareText(),'결과 글을 복사했습니다 · 카톡이나 스레드에 붙여넣기');
 $('shLink').onclick=()=>copyTxt(SITE,'링크를 복사했습니다');
 $('shotX').onclick=()=>{$('shot').style.display='none';};
+
+const ELN_={목:'나무',화:'불',토:'흙',금:'쇠',수:'물'};
+const SSN_={비견:'내 편 친구',겁재:'라이벌',식신:'즐기는 재능',상관:'말발과 끼',편재:'크게 버는 돈',정재:'모으는 돈',편관:'몰아붙이는 힘',정관:'규칙과 책임',편인:'남다른 촉',정인:'배움과 보살핌'};
+const SSI_={비견:'🤝',겁재:'🥊',식신:'🍜',상관:'🎤',편재:'💰',정재:'🐷',편관:'⚔️',정관:'👔',편인:'🔮',정인:'📚'};
+const UN_={장생:'막 태어남',목욕:'사춘기',관대:'청년',건록:'한창 일함',제왕:'전성기',쇠:'한풀 꺾임',병:'지침',사:'멈춤',묘:'창고에 들어감',절:'끊김',태:'새로 생김',양:'자라는 중'};
+const PSF_={year:'어린 시절 자리(년주)',month:'사회 자리(월주)',day:'나와 배우자 자리(일주)',time:'말년 자리(시주)'};
+const jo_=(w,a,b)=>w+(((c=>c>=0&&c<11172&&c%28>0)(w.charCodeAt(w.length-1)-44032))?a:b);
+const ssNm=k=>`${k}(${SSN_[k]||''})`;
+function ssWhyPlain(dg,x,k){const GAN='갑을병정무기경신임계',EL=['목','목','화','화','토','토','금','금','수','수'];
+ const a=GAN.indexOf(dg),b=GAN.indexOf(x);if(a<0||b<0)return '';const ea=EL[a],eb=EL[b],na=ELN_[ea],nb=ELN_[eb];
+ const GEN={목:'화',화:'토',토:'금',금:'수',수:'목'},CTRL={목:'토',토:'수',수:'화',화:'금',금:'목'};
+ const GS={목:'나무는 불을 피워요',화:'불이 타고 남은 재가 흙이 돼요',토:'흙 속에서 쇠가 나와요',금:'차가운 쇠에 물방울이 맺혀요',수:'물은 나무를 키워요'};
+ const CS={목:'나무뿌리는 흙을 뚫고 자라요',토:'흙은 물길을 막아요',수:'물은 불을 꺼요',화:'불은 쇠를 녹여요',금:'쇠도끼는 나무를 베요'};
+ let rel,fact;
+ if(ea===eb){rel='나와 같은 재료';fact=`둘 다 ${jo_(na,'이에요','예요')}`.replace(/[.]$/,'');}
+ else if(GEN[ea]===eb){rel='내가 키워주는 쪽';fact=GS[ea];}
+ else if(CTRL[ea]===eb){rel='내가 이기는 쪽';fact=CS[ea];}
+ else if(CTRL[eb]===ea){rel='나를 이기는 쪽';fact=CS[eb];}
+ else {rel='나를 키워주는 쪽';fact=GS[eb];}
+ const same=(a%2)===(b%2);
+ return `나를 뜻하는 글자는 ${dg}(${na})${jo_(na,'이에요','예요').slice(na.length)}. 따져볼 글자는 ${x}(${nb})${jo_(nb,'이에요','예요').slice(nb.length)}.<br>${fact}. 그래서 ${x}${jo_(x,'은','는').slice(-1)} ${rel}이에요.<br>세기도 봐요. ${same?'둘 다 같은 세기(둘 다 센 쪽이거나 둘 다 부드러운 쪽)예요':'하나는 센 쪽 하나는 부드러운 쪽이라 세기가 달라요'}.<br>'${rel}'에 '세기가 ${same?'같은':'다른'}' 글자를 ${jo_(k,'이라고','라고')} 불러요. 쉽게 말해 ${SSN_[k]} 역할이에요.`}
+function donut_(oh){const col={목:'#2f74d1',화:'#d93a2b',토:'#d69e10',금:'#a8a294',수:'#26263a'};const tot=Object.values(oh).reduce((a,b)=>a+b,0)||1;let acc=0;
+ const seg=Object.entries(oh).filter(x=>x[1]).map(([k,v])=>{const s=acc/tot*360;acc+=v;return `${col[k]} ${s}deg ${acc/tot*360}deg`}).join(',');
+ return `<div class="donut"><div class="ring" style="background:conic-gradient(${seg})"><div class="hole"><b>${tot}</b><small>글자</small></div></div><ul>${Object.entries(oh).map(([k,v])=>`<li class="${v?'':'zero'}"><i style="background:${col[k]}"></i><b>${ELN_[k]}</b><span>${v?'■'.repeat(v):'없음'}</span><em>${v}</em></li>`).join('')}</ul></div>`}
 function render(r,name){LAST={r,name};
   $('out').style.display='block';
   const c=r.cols,d=c.day,g=r.input.gender,G=I.gan[d.gan];
@@ -429,25 +462,35 @@ function render(r,name){LAST={r,name};
 
 const AN_={자:'쥐',축:'소',인:'호랑이',묘:'토끼',진:'용',사:'뱀',오:'말',미:'양',신:'원숭이',유:'닭',술:'개',해:'돼지'};
 const GE_={갑:'나무',을:'나무',병:'불',정:'불',무:'흙',기:'흙',경:'쇠',신:'쇠',임:'물',계:'물'};
-const PZ_={year:'어린 시절 자리(년주)',month:'사회 자리(월주)',day:'나와 배우자 자리(일주)',time:'말년 자리(시주)'};
-const SN_={도화:'인기 글자',역마:'움직임 글자',화개:'혼자만의 글자',홍염:'은은한 매력 글자',양인:'밀어붙이는 힘 글자',문창:'공부 글자',귀인:'도와주는 사람 글자'};
 const bat_=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28>0};
 const ye_=w=>w+(bat_(w)?'이에요':'예요');
-const zz_=z=>`${z}(${AN_[z]})`;
-const yz_=z=>zz_(z)+(bat_(AN_[z])?'이에요':'예요');
-function whyPlain(at){const G={};
+const PS_={year:'어린 시절 자리',month:'사회 자리',day:'나와 배우자 자리',time:'말년 자리'};
+const PK_={year:'년주',month:'월주',day:'일주',time:'시주'};
+const MEAN_={도화:'사람들 눈에 잘 띄고 인기가 많아진다',역마:'한곳에 가만히 못 있고 많이 돌아다닌다',화개:'혼자만의 시간이나 예술 같은 깊은 세계를 좋아한다'};
+const GM_={홍염:'은은한 매력',양인:'밀어붙이는 힘',문창:'공부 머리',귀인:'도와주는 사람'};
+const wa_=w=>w+(bat_(w)?'과':'와');
+const iga_=w=>w+(bat_(w)?'이':'가');
+const eun_=w=>w+(bat_(w)?'은':'는');
+const an_=z=>`${AN_[z]}(${z})`;
+function whyPlain(at,n,t){const G={};
  at.forEach(a=>{let m,k;
   if(m=a.why.match(/^(년지|일지) (.) → (...) 삼합 그룹 → (\S+) 글자는 (.)$/))k='s|'+m.slice(1).join('|');
   else if(m=a.why.match(/^일간 (.) → (\S+) 글자는 ([^(]+?)( \(.*\))?$/))k='g|'+m[1]+m[2]+m[3];
   else if(m=a.why.match(/^(..)는 (\S+) (\S+) (기둥|쌍) 중 하나$/))k='t|'+(m[4]==='쌍'?'pair':a.why);
   else {m=null;k='r|'+a.why}
   (G[k]=G[k]||{m,raw:a.why,ps:[]}).ps.push(a.at)});
- return Object.entries(G).map(([k,g])=>{const where=g.ps.map(p=>PZ_[p]).join(' · ');const m=g.m;
-  if(k[0]==='s'){const [,b,z,grp,nm,t]=m;return `${b==='년지'?'태어난 해':'태어난 날'} 글자는 ${yz_(z)}. 이 글자는 ${grp.split('').map(zz_).join(' ')} 셋이 한 팀이고 이 팀의 ${SN_[nm]||nm}(${nm})는 ${yz_(t)}. 그 글자가 내 ${where}에 있어서 나왔어요`}
-  if(k[0]==='g'){const [,g0,nm,t]=m;return `나를 뜻하는 글자는 ${g0}(${GE_[g0]})${bat_(GE_[g0])?'이에요':'예요'}. ${g0}에게 ${SN_[nm]||nm}(${nm})는 ${t.trim().split(' ').map(zz_).join(' 또는 ')}인데 그 글자가 내 ${where}에 있어서 나왔어요`}
-  if(k==='t|pair'){const z=m[1];return `${zz_(z[0])}와 ${zz_(z[1])}가 한 사주에 같이 있으면 예민한 촉의 짝(귀문)이라고 불러요. 이 짝이 내 사주에 있어서 나왔어요`}
-  if(k[0]==='t'){const [,gz,nm,cnt]=m;return `내 ${where} 기둥 ${gz}${bat_(gz)?'이':'가'} ${nm}에 해당하는 ${cnt} 기둥 중 하나라서 나왔어요`}
-  return `${where}: ${g.raw}`}).join('<br>')}
+ const where=ps=>{const w=ps.map(p=>`${PS_[p]}(${PK_[p]})`);return w.length>1?w.slice(0,-1).map(wa_).join(' ')+' '+w[w.length-1]:w[0]};
+ const posLine=ps=>{const L=ps.filter(p=>t&&t.pos&&t.pos[p]).map(p=>`${PS_[p]}에 있으면 ${t.pos[p]}`);return L.length?`<br>자리마다 뜻이 조금 달라요. ${L.join(' / ')}`:''};
+ const intro='사주는 태어난 해 달 날 시간마다 글자가 두 개씩 있어요. 아래 글자는 쥐 소 호랑이 같은 띠 동물이에요.';
+ const out=Object.entries(G).map(([k,g])=>{const m=g.m,W=where(g.ps);
+  if(k[0]==='s'){const [,b,z,grp,nm,tz]=m;const team=grp.split('').map(x=>AN_[x]);
+   return `${intro}<br>옛날 사람들은 동물 열두 마리를 셋씩 묶어서 네 팀을 만들었어요. 내가 ${b==='년지'?'태어난 해':'태어난 날'}의 동물은 ${AN_[z]}(${z})${bat_(AN_[z])?'이라서':'라서'} ${wa_(team[0])} ${wa_(team[1])} ${team[2]} 팀이에요.<br>팀마다 이 동물이 사주에 보이면 ${MEAN_[nm]||nm}고 정해 둔 동물이 하나씩 있어요. 이 팀에게는 그게 ${AN_[tz]}(${tz})${bat_(AN_[tz])?'이에요':'예요'}.<br>내 사주를 보면 ${W}에 ${iga_(AN_[tz])} 있어요. 그래서 ${n}${bat_(n)?'이':'가'} 나왔어요.${posLine(g.ps)}`}
+  if(k[0]==='g'){const [,g0,nm,tz]=m;const zs=tz.trim().split(' ');const gm=GM_[nm]||nm;
+   return `사주에서 나를 뜻하는 글자는 태어난 날의 위쪽 글자예요. 내 건 ${g0}${bat_(g0)?'이고':'고'} ${GE_[g0]} 기운이에요.<br>옛날 사람들은 이 글자마다 ${gm}${bat_(gm)?'을':'를'} 주는 짝꿍 동물을 정해 뒀어요. ${g0}(${GE_[g0]})의 짝꿍은 ${zs.map(x=>`${AN_[x]}(${x})`).join(' 또는 ')}${bat_(AN_[zs[zs.length-1]])?'이에요':'예요'}.<br>내 사주를 보면 ${W}에 그 동물이 있어요. 그래서 ${n}${bat_(n)?'이':'가'} 나왔어요.${posLine(g.ps)}`}
+  if(k==='t|pair'){const z=m[1];return `${wa_(an_(z[0]))} ${an_(z[1])}는 한 사주에 같이 있으면 서로 신경을 건드려서 예민하고 촉이 날카로워지는 짝이라고 해요.<br>내 사주에 이 둘이 다 있어서 ${n}${bat_(n)?'이':'가'} 나왔어요.`}
+  if(k[0]==='t'){const [,gz,nm,cnt]=m;return `사주는 위 글자 하나 아래 글자 하나가 붙은 기둥 네 개로 돼 있어요.<br>옛날 사람들은 그중 기운이 유난히 센 기둥 ${cnt} 개를 골라 ${nm}${bat_(nm)?'이라고':'라고'} 불렀어요.<br>내 ${W} 기둥 ${iga_(gz)} 그 ${cnt} 개 중 하나라서 ${n}${bat_(n)?'이':'가'} 나왔어요.`}
+  return `${W}: ${g.raw}`});
+ return out.join('<br><br>')}
   const SS=Saju.shinsal(c),T=window.TRAITS,PN={year:'년주',month:'월주',day:'일주',time:'시주'};
   const flags=new Set(Object.keys(SS.list));if(SS.realDohwa)flags.add('realDohwa');
   Object.entries(r.ohaeng).forEach(([k,v])=>{if(v>=3)flags.add('many'+k);});
@@ -463,28 +506,28 @@ function whyPlain(at){const G={};
   const salKeys=Object.keys(SS.list);
   const lvl=n=>SS.special[n]?2:SS.list[n].some(a=>a.at==='day'||a.at==='month')?1:0;
   const card=n=>{const t=T.sal[n];const at=SS.list[n];
-    const posTxt=at.map(a=>`${PN[a.at]}${t.pos[a.at]?` · ${t.pos[a.at]}`:''}`).join(' / ');
+    const posTxt=at.map(a=>`${PSF_[a.at]}${t.pos[a.at]?` → ${t.pos[a.at]}`:''}`).join(' / ');
     const spx=SS.special[n];
-    return `<div class="sal"><b>${n}${spx?` <em>${spx.label}</em>`:''}</b> <small>${t.e}</small><p style="margin:6px 0">${t.d}</p><small>자리 ${posTxt}</small>${spx?`<div class="spx" data-sp="${spx.label}"><span class="spi">${SPI[spx.label]||'★'}</span><b class="spl">${spx.label}</b><p>${T.special[spx.label]||''}</p><small>${spx.rule}${spx.mine?` · ${spx.mine}`:''}</small></div>`:''}<div class="how"><b>왜 나왔나</b> ${whyPlain(at)}</div></div>`;};
+    return `<div class="sal"><b>${n}${spx?` <em>${spx.label}</em>`:''}</b> <small>${t.e}</small><p style="margin:6px 0">${t.d}</p><small>어디에 있나: ${posTxt}</small>${spx?`<div class="spx" data-sp="${spx.label}"><span class="spi">${SPI[spx.label]||'★'}</span><b class="spl">${spx.label}</b><p>${T.special[spx.label]||''}</p><small>${spx.rule}${spx.mine?` · ${spx.mine}`:''}</small></div>`:''}<div class="how"><b>왜 나왔나</b> ${whyPlain(at,n,t)}</div></div>`;};
   const G2=salKeys.filter(n=>lvl(n)===2),G1=salKeys.filter(n=>lvl(n)===1),G0=salKeys.filter(n=>lvl(n)===0);
-  $('sal').innerHTML=salKeys.length?`<p>내 사주에 들어 있는 <span class="term" data-term="신살">신살</span> ${salKeys.length}개 · 신살은 누구나 몇 개씩 있어서 개수보다 어느 자리에 얼마나 겹쳤는지가 중요합니다</p>
-    <p style="margin:4px 0 10px"><b style="color:#ff00aa">세게 작동 ${G2.length}</b> · <b style="color:#000080">존재감 있음 ${G1.length}</b> · <b style="color:#666">살짝 묻어 있음 ${G0.length}</b></p>`
-    +(G2.length?`<h4 style="margin:10px 0 4px;color:#ff00aa">세게 작동하는 신살 · 겹치거나 핵심 자리에 있음</h4>`+G2.map(card).join(''):'')
-    +(G1.length?`<h4 style="margin:14px 0 4px;color:#000080">존재감 있는 신살 · 일지나 월지에 있음</h4>`+G1.map(card).join(''):'')
-    +(G0.length?`<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:#555">살짝 묻어 있는 신살 ${G0.length}개 · 년지나 시지에 하나씩 · ${G0.join(' ')}</summary>${G0.map(card).join('')}</details>`:'')
+  $('sal').innerHTML=salKeys.length?`<p>사주 글자가 특별한 모양으로 모이면 도화살 역마살 같은 별명이 붙어요. 이 별명을 <span class="term" data-term="신살">신살</span>이라고 해요. 내 사주엔 ${salKeys.length}개가 있어요.</p><p>누구나 몇 개씩은 갖고 있어서 개수는 크게 중요하지 않아요. 진짜 중요한 건 얼마나 세게 느껴지느냐예요. 그래서 아래처럼 세기별로 나눴어요.</p>
+    <p style="margin:4px 0 10px"><b style="color:#ff00aa">세게 작동 ${G2.length}개</b> · <b style="color:#000080">꽤 느껴짐 ${G1.length}개</b> · <b style="color:#666">살짝 느껴짐 ${G0.length}개</b></p>`
+    +(G2.length?`<h4 style="margin:10px 0 4px;color:#ff00aa">세게 작동 · 여러 개 겹쳤거나 제일 중요한 자리에 있어서 성격에 확 드러나요</h4>`+G2.map(card).join(''):'')
+    +(G1.length?`<h4 style="margin:14px 0 4px;color:#000080">꽤 느껴짐 · 나와 배우자 자리나 사회 자리에 있어서 평소에도 느껴져요</h4>`+G1.map(card).join(''):'')
+    +(G0.length?`<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:#555">살짝 느껴짐 ${G0.length}개 · 어린 시절이나 말년 자리에 하나씩만 있어서 약하게 느껴져요 · ${G0.join(' ')}</summary>${G0.map(card).join('')}</details>`:'')
     
     +libBox('신살 이야기 더 보기',libFor([...salKeys.map(n=>n.replace('살','').replace('관','')),'신살'],['연애'],5))
-    :'<p>눈에 띄는 신살이 없는 담백한 사주입니다</p>';
+    :'<p>특별한 별명(신살)이 붙은 글자 모양이 없어요. 한쪽으로 튀지 않는 담백한 사주예요</p>';
   // chart
   const K=['time','day','month','year'],H={time:'시주',day:'일주',month:'월주',year:'년주'};
   const cell=(p,f)=>p?f(p):'<td>-</td>';
-  $('chart').innerHTML=`<table class="chart"><tr>${K.map(k=>`<th class="term" data-term="${H[k]}">${H[k]}</th>`).join('')}</tr>
-  <tr>${K.map(k=>cell(c[k],p=>p.ganSS==='일간'?'<td>일간</td>':`<td class="ssk" data-ss="${p.ganSS}">${p.ganSS}</td>`)).join('')}</tr>
+  $('chart').innerHTML=`<p>내 사주 여덟 글자를 표로 놓은 거예요. 세로 한 줄이 태어난 시간 날 달 해의 두 글자예요. 위 글자는 겉으로 보이는 나 아래 글자는 띠 동물이에요. 분홍 점선 칸이 바로 나예요. 글자 위아래 작은 이름은 그 글자가 나에게 어떤 역할인지 맨 아래 줄은 그 자리에서 내 기운이 어떤 컨디션인지예요.</p><table class="chart"><tr>${K.map(k=>`<th class="term" data-term="${H[k]}">${H[k]}<br><small style="font-weight:400">${({time:'말년',day:'나와 배우자',month:'사회',year:'어린 시절'})[k]}</small></th>`).join('')}</tr>
+  <tr>${K.map(k=>cell(c[k],p=>p.ganSS==='일간'?'<td>나</td>':`<td class="ssk" data-ss="${p.ganSS}">${p.ganSS}</td>`)).join('')}</tr>
   <tr>${K.map(k=>cell(c[k],p=>`<td class="big e${p.ganEl}${k==='day'?' me':''}">${p.gan}</td>`)).join('')}</tr>
   <tr>${K.map(k=>cell(c[k],p=>`<td class="big e${p.zhiEl}">${p.zhi}</td>`)).join('')}</tr>
   <tr>${K.map(k=>cell(c[k],p=>`<td class="ssk" data-ss="${p.zhiSS}">${p.zhiSS}</td>`)).join('')}</tr>
-  <tr>${K.map(k=>cell(c[k],p=>`<td style="font-size:12px">지장간 ${p.hide.join('')}</td>`)).join('')}</tr>
-  <tr>${K.map(k=>cell(c[k],p=>`<td style="font-size:12px">${p.un}</td>`)).join('')}</tr></table>`;
+  <tr>${K.map(k=>cell(c[k],p=>`<td style="font-size:12px">숨은 글자 ${p.hide.join(' ')}</td>`)).join('')}</tr>
+  <tr>${K.map(k=>cell(c[k],p=>`<td style="font-size:12px">${UN_[p.un]||p.un}</td>`)).join('')}</tr></table>`;
   $('terms').innerHTML='<b>용어 사전</b>'+['천간','지지','일간','오행','음양','십성','지장간','12운성','천간합','육합','삼합','충','원진','신살','대운'].map(t=>`<span class="term" data-term="${t}">${t}</span>`).join('');
   // 1분 수업
   const LS=window.LEARN.lessons(r,I);let step=0;
@@ -511,50 +554,51 @@ function whyPlain(at){const G={};
   }
   drawL();
   const rel=Saju.relations(c);
-  $('rels').innerHTML=$('rel').checked?(rel.length?rel.map(x=>`<span class="${x.good?'g':'b'}">${H[x.a]} ${H[x.b]} ${relSpan(x.t)}</span>`).join(''):'<span>원국 안에 합과 충이 없습니다</span>'):'';
+  $('rels').innerHTML=$('rel').checked?(rel.length?rel.map(x=>{const NM={time:'말년',day:'나와 배우자',month:'사회',year:'어린 시절'};return `<span class="${x.good?'g':'b'}">${NM[x.a]} 자리와 ${NM[x.b]} 자리 · ${x.good?'서로 끌리는 사이':'서로 부딪히는 사이'} ${relSpan(x.t)}</span>`}).join(''):'<span>내 사주 글자끼리 특별히 끌리거나 부딪히는 사이는 없어요</span>'):'';
   const S=r.input.solar;
   $('meta').textContent=`양력 ${S.y}년 ${S.m}월 ${S.d}일${r.input.h==null?' 시간 모름':` ${String(r.input.h).padStart(2,'0')}시 ${String(r.input.mi).padStart(2,'0')}분`} · ${r.input.city}${r.input.dst?' · 서머타임 보정':''}${r.input.trueSolar?' · 진태양시':''}${r.input.yaja?' · 야자시':''}`;
   // 오행
   const tot=Object.values(r.ohaeng).reduce((a,b)=>a+b,0);
   const col={목:'#2f74d1',화:'#d93a2b',토:'#d69e10',금:'#8a8578',수:'#26263a'};
-  $('oh').innerHTML=Object.entries(r.ohaeng).map(([k,v])=>`<div><b>${k}</b><i style="width:${Math.max(2,v/tot*100)}%;color:${col[k]}"></i><span>${v}</span></div>`).join('')+
-   `<p style="margin:10px 0 0">${(()=>{const s=Object.entries(r.ohaeng).sort((a,b)=>b[1]-a[1]);const zero=s.filter(x=>!x[1]).map(x=>x[0]);return `가장 많은 기운은 ${s[0][0]} ${I.el[s[0][0]]}${zero.length?` · 없는 기운은 ${zero.join(' ')}`:' · 다섯 기운이 모두 있습니다'}`;})()}</p>`;
+  $('oh').innerHTML=`<p>사주 글자는 모두 나무 불 흙 쇠 물 다섯 가지 기운 중 하나예요. 내 글자들을 기운별로 세어 봤어요.</p>`+donut_(r.ohaeng)+
+   `<p style="margin:10px 0 0">${(()=>{const s=Object.entries(r.ohaeng).sort((a,b)=>b[1]-a[1]);const zero=s.filter(x=>!x[1]).map(x=>x[0]);return `제일 많은 기운은 ${ELN_[s[0][0]]}(${I.el[s[0][0]]})예요.`.replace(/(불|흙|물)\((.*?)\)예요/,'$1($2)이에요')+(zero.length?` 없는 기운은 ${zero.map(z=>ELN_[z]).join(' ')}예요. 없다고 나쁜 게 아니라 그 성향이 약하다는 뜻이에요.`.replace(/(불|흙|물)예요/,'$1이에요'):' 다섯 기운이 다 있는 고른 사주예요.');})()}</p>`;
   // 일주
   const iljuKey=d.gan+d.zhi;
-  $('ilju').innerHTML=`<h3>${d.gan}${d.ganEl} 일간 · ${G.img}</h3><p>${esc(G.base)}</p><p><b>${g==='m'?'남자':'여자'}일 때</b> ${esc(G[g])}</p>
-   <h3>일지 ${d.zhi} · ${Saju.animalOf(d.zhi)} 자리</h3><p>${esc(I.zhi[d.zhi])}</p>
+  $('ilju').innerHTML=`<h3>나를 뜻하는 글자: ${d.gan}(${ELN_[Saju.elOfGan(d.gan)]}) · ${G.img}</h3><p>${esc(G.base)}</p><p><b>${g==='m'?'남자':'여자'}일 때</b> ${esc(G[g])}</p>
+   <h3>내 속마음과 배우자 자리: ${d.zhi}(${Saju.animalOf(d.zhi)})</h3><p>${esc(I.zhi[d.zhi])}</p>
    ${libBox(`${iljuKey}일주 이야기 더 보기`,libFor([iljuKey,d.gan+d.ganEl,d.gan+d.ganEl.replace(/./,'')+'일간'],[g==='m'?'남자':'여자','연애','일주'],5))}`;
   // 십성
   const order=['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인'];
   const max=Math.max(...order.map(k=>r.ssCount[k]||0),1);
   const top=order.filter(k=>(r.ssCount[k]||0)===max);const none=order.filter(k=>!r.ssCount[k]);
-  $('ss').innerHTML=`<div class="bars">${order.map(k=>`<div><b class="ssk" data-ss="${k}">${k}</b><i style="width:${(r.ssCount[k]||0)/max*100}%;color:#000080"></i><span>${r.ssCount[k]||0}</span></div>`).join('')}</div>
-   <p style="font-size:13px">밑줄 친 십성마다 뜻과 성격 연애 돈 이야기가 들어 있습니다</p>
-   <h3>자리별 십성</h3><ul class="posl">${['year','month','day','time'].filter(k=>c[k]).flatMap(k=>{const T=window.TRAITS;const a=[];if(k!=='day')a.push([c[k].ganSS,'천간']);a.push([c[k].zhiSS,'지지']);return a.map(([x,w])=>`<li><b>${T.pos[k].n} ${w} <span class="ssk" data-ss="${x}">${x}</span></b> ${T.pos[k].area}에서 ${T.act[x]}이 드러남</li>`);}).join('')}</ul>
-   <h3>가장 센 십성 ${top.join(' ')}</h3>${top.map(k=>`<p><b>${k} · ${I.ss[k].k}</b> ${I.ss[k].d}</p>`).join('')}
-   ${none.length?`<h3>비어 있는 십성</h3><p>${none.join(' ')} · 이 자리는 대운과 세운에서 들어올 때 크게 체감됩니다</p>`:''}
+  $('ss').innerHTML=`<p>사주의 다른 글자들은 나에게 각자 역할이 있어요. 친구 라이벌 재능 돈 직장 엄마처럼요. 이 역할을 10가지로 나눈 걸 <span class="term" data-term="십성">십성</span>이라고 해요. 내 사주에 어떤 역할이 몇 명씩 있는지 모아 봤어요.</p>
+   <div class="ssgrid">${order.map(k=>{const n=r.ssCount[k]||0;return `<div class="ssc ssk${n?'':' off'}${top.includes(k)?' top':''}" data-ss="${k}">${top.includes(k)?'<i>MVP</i>':''}<span class="ico">${SSI_[k]}</span><b>${SSN_[k]}</b><small>${k}</small><em>${n?'★'.repeat(n):'빈자리'}</em></div>`}).join('')}</div>
+   <h3>제일 많은 역할: ${top.map(ssNm).join(' · ')}</h3>${top.map(k=>`<p><b>${SSI_[k]} ${k}</b> ${I.ss[k].d}</p>`).join('')}
+   ${none.length?`<h3>내 사주에 없는 역할: ${none.map(ssNm).join(' · ')}</h3><p>없다고 나쁜 건 아니에요. 이 역할은 10년마다 바뀌는 운(대운)이나 그해 운으로 들어올 때 확 느껴져요.</p>`:''}
+   <h3>자리마다 어떤 역할이 있나</h3><ul class="posl">${['year','month','day','time'].filter(k=>c[k]).flatMap(k=>{const T=window.TRAITS;const a=[];if(k!=='day')a.push([c[k].ganSS,'위']);a.push([c[k].zhiSS,'아래']);return a.map(([x,w])=>`<li><b>${PSF_[k]} ${w} 글자 · <span class="ssk" data-ss="${x}">${ssNm(x)}</span></b> ${T.pos[k].area}에서 ${jo_(T.act[x],'이','가')} 드러나요</li>`);}).join('')}</ul>
    ${libBox(`${top[0]} 관련 글`,libFor([...top,'십성'],[g==='m'?'남자':'여자'],4))}`;
   // 대운
   const yr=new Date().getFullYear();
   const cur=r.daewoon.findIndex((x,i)=>yr>=x.startYear&&(i===r.daewoon.length-1||yr<r.daewoon[i+1].startYear));
-  $('dw').innerHTML=`<p>대운은 ${r.startAge.y}년 ${r.startAge.m}개월 무렵 처음 바뀌고 10년마다 바뀝니다</p>
-   <div class="dw">${r.daewoon.map((x,i)=>`<div class="${i===cur?'now':''}">${pet(x.gan,x.zhi,48)}<b>${x.gan}${x.zhi}</b><small>${x.startAge}세부터</small><small>${x.startYear}년</small><small>${x.ganSS}</small></div>`).join('')}</div>
-   ${cur>=0?`<h3>지금 대운 ${r.daewoon[cur].gan}${r.daewoon[cur].zhi} · ${charName(r.daewoon[cur].gan,r.daewoon[cur].zhi)}</h3><p><b>${r.daewoon[cur].ganSS}</b> ${I.dw[r.daewoon[cur].ganSS]}</p><p><b>지지 ${r.daewoon[cur].zhiSS}</b> ${I.dw[r.daewoon[cur].zhiSS]}</p>`:'<p>아직 첫 대운 전입니다</p>'}
-   ${libBox('대운 이야기 더 보기',libFor(['대운'],[cur>=0?r.daewoon[cur].ganSS:''],4))}`;
+  const dc=cur>=0?r.daewoon[cur]:null,dn=cur>=0?r.daewoon[cur+1]:r.daewoon[0];
+  $('dw').innerHTML=`<p>대운은 10년마다 바뀌는 인생의 계절이에요. 같은 사람도 봄을 지날 때와 겨울을 지날 때 기분이 다르잖아요. 사주도 10년마다 분위기가 바뀌어요.</p><p>나는 ${r.startAge.y}살쯤 첫 계절이 시작되고 그 뒤로 10년마다 바뀌어요. 분홍 칸이 지금 내가 지나는 10년이에요.</p>
+   <div class="dw">${r.daewoon.map((x,i)=>`<div class="${i===cur?'now':''}">${pet(x.gan,x.zhi,48)}<b>${x.startAge}~${x.startAge+9}살</b><small>${x.startYear}년부터</small><small>${SSI_[x.ganSS]||''} ${SSN_[x.ganSS]||x.ganSS}</small></div>`).join('')}</div>
+   ${dc?`<h3>지금 내 10년 · ${dc.startAge}~${dc.startAge+9}살 (${dc.startYear}~${dc.startYear+9}년)</h3><p>이 10년에는 두 가지 분위기가 섞여 있어요.</p><p><b>${SSI_[dc.ganSS]||''} 겉으로 드러나는 분위기 · ${ssNm(dc.ganSS)}</b><br>${I.dw[dc.ganSS]}</p><p><b>${SSI_[dc.zhiSS]||''} 속으로 깔리는 분위기 · ${ssNm(dc.zhiSS)}</b><br>${I.dw[dc.zhiSS]}</p>${dn?`<p>다음 계절은 ${dn.startYear}년(${dn.startAge}살)에 시작돼요. 그때는 ${SSN_[dn.ganSS]} 분위기로 바뀌어요.</p>`:''}`:(dn?`<p>아직 첫 계절이 시작되기 전이에요. ${dn.startYear}년(${dn.startAge}살)에 시작돼요.</p>`:'')}
+   ${libBox('대운 이야기 더 보기',libFor(['대운'],[dc?dc.ganSS:''],4))}`;
   // 궁합
   const best=Saju.bestMatches({gan:d.gan,zhi:d.zhi},8);
-  $('mt').innerHTML=`<p>${d.gan}${d.zhi}일주와 기운이 잘 맞는 일주 8</p>
+  $('mt').innerHTML=`<p>태어난 날 두 글자(일주)끼리도 잘 맞는 짝이 있어요. 나랑 잘 맞는 일주 8개를 골랐어요. 숫자가 클수록 잘 맞아요(100점 만점).</p>
    <div class="mates">${best.map(b=>`<div>${pet(b.gan,b.zhi,64)}<b>${b.gan}${b.zhi}일주</b><small>${charName(b.gan,b.zhi)}</small><span class="score">${b.score}</span><small>${b.why.map(relSpan).join(' · ')}</small></div>`).join('')}</div>
-   <p style="margin-top:10px">특정 사람과의 궁합은 아래 궁합방에서 여러 명까지 자세히 볼 수 있습니다</p>
+   <p style="margin-top:10px">아는 사람과 직접 맞춰보고 싶으면 아래 궁합방에 그 사람 생일을 넣어보세요. 최대 7명까지 한 번에 볼 수 있어요.</p>
    ${libBox('궁합 이야기 더 보기',libFor([d.gan+d.ganEl,'궁합'],[iljuKey,'일주'],4))}`;
   if(!window._viewOther){window._me={r,name};drawGH();}window._viewOther=false;
   $('out').scrollIntoView({behavior:'smooth'});
   window._lastCols=c;
 }
 function openSS(k){const T=window.TRAITS,x=T.ss[k],c=window._lastCols;if(!x)return;
-  const where=c?['year','month','day','time'].filter(p=>c[p]).flatMap(p=>[(p!=='day'&&c[p].ganSS===k)?T.pos[p].n+' 천간':null,c[p].zhiSS===k?T.pos[p].n+' 지지':null]).filter(Boolean):[];
+  const where=c?['year','month','day','time'].filter(p=>c[p]).flatMap(p=>[(p!=='day'&&c[p].ganSS===k)?PSF_[p]+' 위 글자':null,c[p].zhiSS===k?PSF_[p]+' 아래 글자':null]).filter(Boolean):[];
   $('dlgT').textContent=k+'.txt';
-  $('dlgB').innerHTML=`<p style="margin:0"><b style="font-size:22px;color:#000080">${k}</b> · ${esc(I.ss[k].k)}</p><dl><dt>정체</dt><dd>${esc(x.who)}</dd><dt>이런 사람</dt><dd>${esc(x.p)}</dd><dt>연애</dt><dd>${esc(x.love)}</dd><dt>돈과 일</dt><dd>${esc(x.job)}</dd><dt>많으면</dt><dd>${esc(x.many)}</dd><dt>없으면</dt><dd>${esc(x.none)}</dd><dt>내 사주 속 자리</dt><dd>${where.length?where.join(' · '):'원국에는 없고 대운과 세운으로 들어옵니다'}</dd></dl>${(()=>{if(!c)return '';const dg=c.day.gan;for(const p of ['year','month','day','time']){if(!c[p])continue;if(p!=='day'&&c[p].ganSS===k)return `<div class="how"><b>계산 과정</b> ${T.pos[p].n} 천간 ${c[p].gan} · ${window.LEARN.why(dg,c[p].gan)} ${k}</div>`;if(c[p].zhiSS===k){const h=c[p].hide[c[p].hide.length-1];return `<div class="how"><b>계산 과정</b> ${T.pos[p].n} 지지 ${c[p].zhi}의 본기 ${h} · ${window.LEARN.why(dg,h)} ${k}</div>`;}}return '';})()}${libBox(k+' 관련 글',libFor([k],['십성'],3))}`;
+  $('dlgB').innerHTML=`<p style="margin:0"><b style="font-size:22px;color:#000080">${SSI_[k]} ${k}</b> · ${SSN_[k]}</p><dl><dt>정체</dt><dd>${esc(x.who)}</dd><dt>이런 사람</dt><dd>${esc(x.p)}</dd><dt>연애</dt><dd>${esc(x.love)}</dd><dt>돈과 일</dt><dd>${esc(x.job)}</dd><dt>많으면</dt><dd>${esc(x.many)}</dd><dt>없으면</dt><dd>${esc(x.none)}</dd><dt>내 사주 속 자리</dt><dd>${where.length?where.join(' · '):'내 사주엔 없어요. 10년마다 바뀌는 운(대운)이나 그해 운으로 들어올 때 느껴져요'}</dd></dl>${(()=>{if(!c)return '';const dg=c.day.gan;for(const p of ['year','month','day','time']){if(!c[p])continue;if(p!=='day'&&c[p].ganSS===k)return `<div class="how"><b>왜 이 역할이 생겼나</b><br>${PSF_[p]} 위 글자 ${c[p].gan}로 따져 봤어요.<br>${ssWhyPlain(dg,c[p].gan,k)}</div>`;if(c[p].zhiSS===k){const h=c[p].hide[c[p].hide.length-1];return `<div class="how"><b>왜 이 역할이 생겼나</b><br>${PSF_[p]} 아래 글자는 ${c[p].zhi}(${Saju.animalOf(c[p].zhi)})${jo_(Saju.animalOf(c[p].zhi),'이에요','예요').slice(Saju.animalOf(c[p].zhi).length)}. 띠 동물 글자 속에는 작은 글자가 몇 개 숨어 있는데 그중 제일 센 ${h}로 따져요.<br>${ssWhyPlain(dg,h,k)}</div>`;}}return '';})()}${libBox(k+' 관련 글',libFor([k],['십성'],3))}`;
   $('dlg').style.display='flex';$('dlgOk').focus();}
 function openTerm(k,pair){const x=window.LEARN.terms[k],c=window._lastCols;if(!x)return;const pd=pair&&x.pair?x.pair(pair):'';
   $('dlgT').textContent='용어사전 '+k+'.txt';
