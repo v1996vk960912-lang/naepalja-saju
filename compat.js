@@ -64,7 +64,7 @@ window.COMPAT = {
     const fill = Object.keys(me.ohaeng).filter(e => !me.ohaeng[e] && other.ohaeng[e] >= 2);
     const fillBack = Object.keys(other.ohaeng).filter(e => !other.ohaeng[e] && me.ohaeng[e] >= 2);
     let score = base.score + fill.length * 6 + fillBack.length * 4 + (attract.length ? 4 : 0);
-    score = Math.max(5, Math.min(99, score));
+    score = Math.round(Math.max(5, Math.min(99, score)) * 10) / 10;
     const grade = this.gradeOf(score);
     const flow = this.flow(me, other), back = this.flow(other, me);
     return { toMe, toThem, zk, attract, fill, fillBack, score, grade, why: base.why, flow, back,
@@ -74,7 +74,7 @@ window.COMPAT = {
     const pairs = [];
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) { const A = this.analyze(list[i].r, list[j].r, cat); pairs.push({ a: list[i], b: list[j], s: A.score, A, me: i === 0 }); }
     pairs.sort((x, y) => y.s - x.s);
-    const score = Math.round(pairs.reduce((t, p) => t + p.s, 0) / (pairs.length || 1));
+    const score = Math.round(pairs.reduce((t, p) => t + p.s, 0) / (pairs.length || 1) * 10) / 10;
     const tot = { 목: 0, 화: 0, 토: 0, 금: 0, 수: 0 }; list.forEach(p => Object.entries(p.r.ohaeng).forEach(([k, v]) => tot[k] += v));
     const bat = list.map((p, i) => { let v = 0; list.forEach((q, j) => { if (i !== j) { const f = this.flow(p.r, q.r).f; v += f.충전 - f.소모; } }); return { name: p.name, v }; }).sort((a, b) => b.v - a.v);
     return { pairs, score, grade: this.gradeOf(score), tot, bat, roles: list.map(p => ({ name: p.name, el: p.r.cols.day.ganEl, role: this.role[cat][p.r.cols.day.ganEl] })) };

@@ -130,6 +130,7 @@
   const CHUNG = ['자오', '축미', '인신', '묘유', '진술', '사해'];
   const WONJIN = ['자미', '축오', '인유', '묘신', '진해', '사술'];
   const pair = (list, a, b) => list.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
+  const LIBPAIR = ['기사갑신','신미병오','임신정사','계유무진','병자신축','경진을유','계미무오','기축갑자','임진정유','무자계축'];
   function match(a, b) { // a,b: {gan,zhi}
     let score = 50; const why = [];
     if (pair(GANHAP, a.gan, b.gan)) { score += 20; why.push(`${a.gan}${b.gan} 천간합`); }
@@ -140,7 +141,15 @@
     else if (a.zhi !== b.zhi && SAMHAP.some(s => s.includes(a.zhi) && s.includes(b.zhi))) { score += 12; why.push(`${a.zhi}${b.zhi} 삼합`); }
     if (pair(CHUNG, a.zhi, b.zhi)) { score -= 20; why.push(`${a.zhi}${b.zhi} 충`); }
     if (pair(WONJIN, a.zhi, b.zhi)) { score -= 10; why.push(`${a.zhi}${b.zhi} 원진`); }
-    return { score: Math.max(0, Math.min(100, score)), why };
+    // 세부 점수: 같은 큰 항목끼리도 순서가 갈리게
+    if (ea === eb) score += 3;
+    if (gi(a.gan) % 2 !== gi(b.gan) % 2) score += 2.2;
+    const sup = (z, g) => { const ez = ZHI_EL[zi(z)], eg = GAN_EL[gi(g)]; return GEN[ez] === eg ? 2.6 : ez === eg ? 1.4 : CTRL[ez] === eg ? -1.8 : GEN[eg] === ez ? -0.6 : 0.3; };
+    score += sup(b.zhi, a.gan) + sup(a.zhi, b.gan);
+    const za = ZHI_EL[zi(a.zhi)], zb = ZHI_EL[zi(b.zhi)];
+    if (GEN[za] === zb || GEN[zb] === za) score += 1.1; else if (za === zb) score += 0.5;
+    if (LIBPAIR.includes(a.gan + a.zhi + b.gan + b.zhi) || LIBPAIR.includes(b.gan + b.zhi + a.gan + a.zhi)) score += 3.5;
+    return { score: Math.round(Math.max(0, Math.min(100, score)) * 10) / 10, why };
   }
   const ALL60 = Array.from({ length: 60 }, (_, i) => ({ gan: GAN_K[i % 10], zhi: ZHI_K[i % 12] }));
   function bestMatches(me, n) {

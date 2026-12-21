@@ -360,7 +360,7 @@ function runGH(quiet){
   const T=x=>{const w=x.split(' ');return relSpan(x);};
   let out=list.map(o=>{const A=C.analyze(me.r,o.r,cat),od=o.r.cols.day;
     return `<div class="pc"><div class="duo">${pet(md.gan,md.zhi,56)}<b>${esc(myName)}</b><span>×</span>${pet(od.gan,od.zhi,56)}<b>${esc(o.name)}</b><span>${od.gan}${od.zhi}일주 · ${charName(od.gan,od.zhi)}</span></div>
-      <p style="margin:10px 0 0"><span class="big">${A.score}</span> <b style="font-size:20px">${A.grade}</b> · ${C.cats[cat]} 궁합</p>
+      <p style="margin:10px 0 0"><span class="big">${(+A.score).toFixed(1)}</span> <b style="font-size:20px">${A.grade}</b> · ${C.cats[cat]} 궁합</p>
       <dl><dt>${esc(window.LEARN.J(o.name,'는','은'))} 나에게 <span class="ssk" data-ss="${A.toMe}">${A.toMe}</span></dt><dd>${A.t.toMe}</dd>
       <dt>나는 ${esc(o.name)}에게 <span class="ssk" data-ss="${A.toThem}">${A.toThem}</span></dt><dd>${A.t.toThem}</dd>
       <dt>속마음 궁합 · 일지 ${md.zhi} ${od.zhi} ${A.zk==='없음'||A.zk==='같음'?A.zk==='같음'?'같은 글자':'특별한 관계 없음':`<span class="term" data-term="${A.zk}" data-pair="${md.zhi}${od.zhi}">${A.zk}</span>`}</dt><dd>${A.t.zhi}</dd>
@@ -372,7 +372,7 @@ function runGH(quiet){
       ${libBox(`${A.toMe} 궁합 이야기`,libFor([A.toMe+'',od.gan+od.zhi,A.flow.k==='빨림'?'빨리':A.flow.k,A.zk==='없음'?'궁합':A.zk],[C.cats[cat],'궁합','기운'],3))}</div>`;}).join('');
   if(list.length>=2){const G=C.group([{name:myName,r:me.r},...list],cat);
     const pd=n=>n===myName?md:list.find(x=>x.name===n).r.cols.day;
-    const pairLine=(p,open)=>`<details ${open?'open':''} style="margin:6px 0;background:#fff;border:2px solid #808080;padding:6px 8px"><summary style="cursor:pointer">${pet(pd(p.a.name).gan,pd(p.a.name).zhi,26)} ${esc(p.a.name)} × ${pet(pd(p.b.name).gan,pd(p.b.name).zhi,26)} ${esc(p.b.name)} · <b style="color:#ff00aa">${p.s}점 ${p.A.grade}</b></summary>
+    const pairLine=(p,open)=>`<details ${open?'open':''} style="margin:6px 0;background:#fff;border:2px solid #808080;padding:6px 8px"><summary style="cursor:pointer">${pet(pd(p.a.name).gan,pd(p.a.name).zhi,26)} ${esc(p.a.name)} × ${pet(pd(p.b.name).gan,pd(p.b.name).zhi,26)} ${esc(p.b.name)} · <b style="color:#ff00aa">${(+p.s).toFixed(1)}점 ${p.A.grade}</b></summary>
       <p style="margin:6px 0">${esc(LEARN.J(p.b.name,'는','은'))} ${esc(p.a.name)}에게 <span class="ssk" data-ss="${p.A.toMe}">${p.A.toMe}</span> · ${p.A.t.toMe}</p>
       <p style="margin:6px 0">${esc(LEARN.J(p.a.name,'는','은'))} ${esc(p.b.name)}에게 <span class="ssk" data-ss="${p.A.toThem}">${p.A.toThem}</span> · ${p.A.t.toThem}</p>
       <p style="margin:6px 0">속마음 ${p.A.zk==='없음'||p.A.zk==='같음'?(p.A.zk==='같음'?'같은 글자':'특별한 관계 없음'):`<span class="term" data-term="${p.A.zk}">${p.A.zk}</span>`} · ${p.A.t.zhi}</p>
@@ -380,14 +380,14 @@ function runGH(quiet){
     const miss=Object.entries(G.tot).filter(x=>!x[1]).map(x=>C.EL[x[0]]);const most=Object.entries(G.tot).sort((a,b)=>b[1]-a[1])[0];
     if(cat==='love'){
       const rk=G.pairs.filter(p=>p.me);
-      out+=`<div class="pc" style="box-shadow:4px 4px 0 #000080"><h3 style="margin-top:0">${esc(myName)}의 연인 후보 순위</h3>${rk.map((p,i)=>`<p style="margin:6px 0"><b style="font-size:20px;color:#ff00aa">${i+1}위</b> ${pet(pd(p.b.name).gan,pd(p.b.name).zhi,30)} <b>${esc(p.b.name)}</b> ${p.s}점 ${p.A.grade} · ${C.flowTxt[p.A.flow.k].split(' · ')[0]}</p>`).join('')}</div>`;
+      out+=`<div class="pc" style="box-shadow:4px 4px 0 #000080"><h3 style="margin-top:0">${esc(myName)}의 연인 후보 순위</h3>${rk.map((p,i)=>`<p style="margin:6px 0"><b style="font-size:20px;color:#ff00aa">${i+1}위</b> ${pet(pd(p.b.name).gan,pd(p.b.name).zhi,30)} <b>${esc(p.b.name)}</b> ${(+p.s).toFixed(1)}점 ${p.A.grade} · ${C.flowTxt[p.A.flow.k].split(' · ')[0]}</p>`).join('')}</div>`;
     }else{
       const others=G.pairs.filter(p=>!p.me);const best=G.pairs[0],worst=G.pairs[G.pairs.length-1];
       out+=`<div class="pc" style="box-shadow:4px 4px 0 #000080"><h3 style="margin-top:0">우리 ${C.cats[cat]} 모임 분석 · ${list.length+1}명</h3>
-      <p style="margin:0 0 10px"><span class="big">${G.score}</span> <b style="font-size:20px">${G.grade}</b> · 모임 점수 <small>모든 짝 ${G.pairs.length}쌍 궁합 평균</small></p>
+      <p style="margin:0 0 10px"><span class="big">${(+G.score).toFixed(1)}</span> <b style="font-size:20px">${G.grade}</b> · 모임 점수 <small>모든 짝 ${G.pairs.length}쌍 궁합 평균</small></p>
       <b>모임 속 역할</b><div class="roles" style="margin:8px 0">${G.roles.map(x=>{const pp=pd(x.name);return `<div>${pet(pp.gan,pp.zhi,48)}<b style="display:block">${esc(x.name)}</b><b style="color:#ff00aa">${x.role[0]}</b><small style="display:block">${x.role[1]}</small></div>`;}).join('')}</div>
-      <p><b>제일 잘 맞는 짝</b> ${esc(best.a.name)} × ${esc(best.b.name)} · ${best.s}점</p>
-      <p><b>제일 부딪히는 짝</b> ${esc(worst.a.name)} × ${esc(worst.b.name)} · ${worst.s}점</p>
+      <p><b>제일 잘 맞는 짝</b> ${esc(best.a.name)} × ${esc(best.b.name)} · ${(+best.s).toFixed(1)}점</p>
+      <p><b>제일 부딪히는 짝</b> ${esc(worst.a.name)} × ${esc(worst.b.name)} · ${(+worst.s).toFixed(1)}점</p>
       <p><b>모임 배터리</b> 제일 충전받는 사람 ${esc(G.bat[0].name)} · 제일 기 빨리는 사람 ${esc(G.bat[G.bat.length-1].name)}</p>
       <p><b>모임 기운</b> ${C.EL[most[0]]} 기운이 ${most[1]}개로 가장 많은 모임${miss.length?` · ${miss.join(' ')} 기운이 아무에게도 없어서 그 역할을 맡을 사람이 필요함`:' · 다섯 기운이 다 있는 균형 잡힌 모임'}</p>
       ${others.length?`<h4 style="margin:14px 0 4px">멤버끼리 궁합 · ${others.length}쌍</h4>${others.map((p,i)=>pairLine(p,i===0)).join('')}`:''}</div>`;
@@ -404,7 +404,7 @@ ${name?name+' 님은':'나는'} ${d.gan}${d.zhi}일주 ${charName(d.gan,d.zhi)}
 ${I.gan[d.gan].base}
 ${sp.length?'\n특별 신살 '+sp.join(' · '):''}
 오행 ${Object.entries(r.ohaeng).map(([k,v])=>k+v).join(' ')}
-오늘 ${t.gan}${t.zhi}일과 궁합 ${tm.score}점
+오늘 ${t.gan}${t.zhi}일과 궁합 ${(+tm.score).toFixed(1)}점
 
 내 일주 캐릭터 찾기 👉 ${SITE}`;}
 async function copyTxt(txt,msg){try{await navigator.clipboard.writeText(txt);$('shMsg').textContent=msg;}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('shMsg').textContent=msg;}catch(_){$('shMsg').textContent='복사가 막혀 있는 환경입니다';}ta.remove();}}
@@ -455,9 +455,9 @@ function render(r,name){LAST={r,name};
   $('heroTag').textContent=`${d.gan}${d.ganEl} ${G.img}`;
   $('heroLine').textContent=G.base;
   {const t=Saju.todayPillar(),tm=Saju.match(t,{gan:d.gan,zhi:d.zhi}),top=Saju.bestMatches(t,8).some(b=>b.gan===d.gan&&b.zhi===d.zhi);
-   $('stamp').innerHTML=(top||tm.score>=70)?`<div class="st"><div>오늘 일주<br>좋으신데요<small>${t.gan}${t.zhi}일 ${tm.score}점</small></div></div>`:'';
+   $('stamp').innerHTML=(top||tm.score>=70)?`<div class="st"><div>오늘 일주<br>좋으신데요<small>${t.gan}${t.zhi}일 ${(+tm.score).toFixed(1)}점</small></div></div>`:'';
    document.querySelectorAll('#heroToday').forEach(x=>x.remove());
-   $('heroLine').insertAdjacentHTML('afterend',`<p id="heroToday" style="margin:6px 0 0;font-size:13px">오늘 ${t.gan}${t.zhi}일과 궁합 ${tm.score}점${tm.why.length?' · '+tm.why.map(relSpan).join(' · '):''}</p>`);}
+   $('heroLine').insertAdjacentHTML('afterend',`<p id="heroToday" style="margin:6px 0 0;font-size:13px">오늘 ${t.gan}${t.zhi}일과 궁합 ${(+tm.score).toFixed(1)}점${tm.why.length?' · '+tm.why.map(relSpan).join(' · '):''}</p>`);}
   // 신살 + 특징
 
 const AN_={자:'쥐',축:'소',인:'호랑이',묘:'토끼',진:'용',사:'뱀',오:'말',미:'양',신:'원숭이',유:'닭',술:'개',해:'돼지'};
@@ -588,7 +588,7 @@ function whyPlain(at,n,t){const G={};
   // 궁합
   const best=Saju.bestMatches({gan:d.gan,zhi:d.zhi},8);
   $('mt').innerHTML=`<p>태어난 날 두 글자(일주)끼리도 잘 맞는 짝이 있어요. 나랑 잘 맞는 일주 8개를 골랐어요. 숫자가 클수록 잘 맞아요(100점 만점).</p>
-   <div class="mates">${best.map(b=>`<div>${pet(b.gan,b.zhi,64)}<b>${b.gan}${b.zhi}일주</b><small>${charName(b.gan,b.zhi)}</small><span class="score">${b.score}</span><small>${b.why.map(relSpan).join(' · ')}</small></div>`).join('')}</div>
+   <div class="mates">${best.map(b=>`<div>${pet(b.gan,b.zhi,64)}<b>${b.gan}${b.zhi}일주</b><small>${charName(b.gan,b.zhi)}</small><span class="score">${(+b.score).toFixed(1)}</span><small>${b.why.map(relSpan).join(' · ')}</small></div>`).join('')}</div>
    <p style="margin-top:10px">아는 사람과 직접 맞춰보고 싶으면 아래 궁합방에 그 사람 생일을 넣어보세요. 최대 7명까지 한 번에 볼 수 있어요.</p>
    ${libBox('궁합 이야기 더 보기',libFor([d.gan+d.ganEl,'궁합'],[iljuKey,'일주'],4))}`;
   if(!window._viewOther){window._me={r,name};drawGH();}window._viewOther=false;
